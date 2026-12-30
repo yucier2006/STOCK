@@ -1,0 +1,20 @@
+name: V96 paper research checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['V96.py']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the simulator and replay the public K-line sample
+        run: |
+          python3 -I V96.py --test
+          python3 -I V96.py --sample
