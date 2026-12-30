@@ -403,7 +403,7 @@ def check():
     t.align(ds,{d:i for i,d in enumerate(ds)})
     obj=(ds,{'sh600000':t},{},[.5]*7,set(),{})
     test=simulate(obj,{0:[a]},0)
-    assert test['closed']==1 and test['win']==100 and test['total']>0 and test['dd']==0,test
+    assert test['closed']==1 and test['win']==100 and abs(test['total']-100*(1.03*.9975/1.0025-1)/15)<.001 and 0<test['dd']<.02,test
     assert abs(forward(t,0,1)-.03)<1e-6
     ledger={'locks':{ds[-1]:{'date':ds[-1],'picks':[],'alerts':[]}}}
     assert daily(obj,'',{},dt.datetime.now(CN),ledger)['locks']==ledger['locks']
