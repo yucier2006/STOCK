@@ -333,7 +333,7 @@ def public_meta(page,day):
 def quotes(wanted,day):
     import urllib.request
     z={}
-    for j in range(0,min(90,len(wanted)),30):
+    for j in range(0,len(wanted),30):
         batch=wanted[j:j+30]
         try:
             with urllib.request.urlopen('https://qt.gtimg.cn/q='+','.join(batch),timeout=9) as f:
@@ -392,6 +392,25 @@ def daily(data,page,names,now,ledger):
     ledger['through']=d
     ledger['reviews']={k:review(data,v) for k,v in locks.items() if k<d}
     return ledger
+
+def local_report(result):
+    def pc(x):return '—' if x is None else ('%.2f%%'%x)
+    def make(labels,rows):
+        return '<div><table><thead><tr>'+''.join('<th>'+t+'</th>' for t in labels.split())+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+str(x)+'</td>' for x in r)+'</tr>' for r in rows)+'</tbody></table></div>'
+    a=result['audit'];models=result['models'];groups=[('fixed','固定形态'),('single','滚动单只'),('select','潜力精选'),('alert','连板排序')]
+    doc="""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V9.6 本地历史检验</title>
+    <style>body{background:#f4f6f2;color:#193932;max-width:1100px;margin:32px auto;font:16px/1.7 system-ui;padding:0 16px}header{color:white;background:#153e41;padding:24px;border-radius:16px}div{overflow:auto}table{background:white;border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:12px;border-bottom:1px solid #dce3e0}th{background:#e4ede7}tr>:first-child{text-align:left}tbody tr:nth-child(3){background:#d4f1df}h2{margin-top:30px}small{color:#446658}</style>
+    <header>HARRY　 /　 V9.6　·　本机计算<h1>潜力精选历史检验</h1>"""
+    doc+=f"原始日线 {a['first']} 至 {a['through']}　·　{a['symbols']} 个代码　·　{a['sessions']} 个交易日<br>逐年检验 {result['start']} 至 {result['end']}</header>"
+    doc+='<h2>扣费后是否盈利</h2>'+make('方案 平仓笔数 胜率 累计收益 最大回撤 平均仓位 无成本 双倍成本 亏损≥10%笔',[[label,t['closed']]+[pc(t[k]) for k in ('win','total','dd','exp','noCost','doubleCost')]+[t['losses']] for g,label in groups for t in [models[g]]])
+    doc+='<h2>锁定信号后的涨跌</h2>'+make('方案 次日样本 上涨率 涨≥3% 涨≥5% 跌≥5% 次日平均 三日平均 五日平均 四板命中/样本 入场命中',[[label,t['n']]+[pc(t[k]) for k in ('up','plus3','plus5','minus5','mean1','mean3','mean5')]+[str(t['hits4'])+' / '+str(t['eligible4']),t['entered4']] for g,label in groups for t in [models[g]]])
+    doc+='<p>次日及多日涨跌从信号日收盘起算，不代表能够买入。四板要求下一交易日起连续四日收于估算涨停价。</p>'
+    doc+='<h2>训练隔离与年度收益</h2>'+make('年份 最后训练信号 训练样本 固定形态 滚动单只 潜力精选 连板排序',[[y,h['lastTrain'],h['n']]+[pc(models[k]['years'][y]) for k,label in groups] for y,h in result['folds'].items()])
+    doc+='<h2>旧研究报告，仅供参照</h2><p>2013 年至 2026 年 12 月 25 日。V9.4 的 94T 胜率 42.47%，累计 −20.98%，最大回撤 35.08%。V9.5 的 95P 胜率 43.82%，累计 −6.75%，最大回撤 18.05%。日期、选股、仓位及成交规则可能有差异。</p>'
+    doc+=f"<h2>数据和规则</h2><p>保留 {a['rows']} 行。串档排除 {a.get('wrong_code',0)} 行，异常 {a.get('invalid',0)} 行，冲突 {a.get('conflict',0)} 行，重复 {a.get('duplicate',0)} 行。不能据此证明没有整股或整日缺失。</p>"
+    doc+='<p>仅有量价、ST 和停牌记录，未补造历史总市值、行业或新闻。每年用此前至多五年，隔离最后五个交易日。开盘区间 −2% 到 +3%，每笔前日净值 1/15，单边成本 0.25%，收盘风控触发后下一日尝试退出，通常不超过五个交易日。内部缺价冻结，样本提前结束归零压力处理。价格和涨停估算可能有误，实际成交受流动性、滑点和整手限制。已知案例参与设计，不能据此保证未来收益。</p><small>报告只保存在本机。需要核对结果时只需提供同目录的 v96-history.json。</small></html>'
+    return doc
+
 def check():
     r=(1000,1040,990,1030,1000,2000000,20000000,1,0,1)
     a={'p':1000,'stop':960,'code':'sh600000'}
@@ -407,6 +426,15 @@ def check():
     assert abs(forward(t,0,1)-.03)<1e-6
     ledger={'locks':{ds[-1]:{'date':ds[-1],'picks':[],'alerts':[]}}}
     assert daily(obj,'',{},dt.datetime.now(CN),ledger)['locks']==ledger['locks']
+    import tempfile
+    with tempfile.TemporaryDirectory() as folder:
+        f=Path(folder)/'tx.zip'
+        with zipfile.ZipFile(f,'w') as arc:
+            arc.writestr('tx/sh.600217.csv','date,code,open,high,low,close,preclose,volume,amount,turn,tradestatus,isST\n2010-01-04,sh.600216,10,11,10,11,10,1000,10101,1,1,0\n2010-01-05,sh.600217,10,11,10,11,10,1000,10101,1,1,0\n')
+        audit=C.Counter();fixture=list(histories(f,audit))
+        assert audit['wrong_code']==1 and len(fixture)==1 and good(fixture[0][1]['2010-01-05'])
+    rec=dict(date=ds[0],picks=[dict(a,name='test')],alerts=[])
+    assert review(obj,rec)[0]['close']==3 and review(obj,rec)[0]['possible']
     print('V9.6 simulator checks passed')
 def main():
     if '--test' in sys.argv:check();return
@@ -415,6 +443,7 @@ def main():
         seq,page,names=public();data=build(seq,audit)
         if '--sample' in sys.argv:
             result=research(data,audit,False);print('V96RESULT '+plain(result),flush=True)
+            assert '潜力精选' in local_report(result)
             print('daily schema',len(public_meta(page,data[0][-1])[0]),'shortlist',len(data[2][len(data[0])-1]))
             print('V96DAY '+plain(daily(data,page,names,dt.datetime.now(CN),{'version':'9.6'})))
         else:
@@ -423,6 +452,8 @@ def main():
             path.write_text(plain(daily(data,page,names,dt.datetime.now(CN),old))+'\n',encoding='utf8')
         return
     src=Path(sys.argv[1]).expanduser() if len(sys.argv)>1 else Path.home()/'Desktop/STOCK/BS_History/tx'
+    if not src.exists() and src.with_suffix('.zip').exists():src=src.with_suffix('.zip')
+    if not src.exists():raise SystemExit('找不到 BS_History/tx 或 tx.zip，请核对 STOCK 文件夹')
     dest=Path.cwd()/('V96_'+dt.datetime.now().strftime('%Y%m%d_%H%M%S'))
     print('只读扫描历史日线，预计需要数分钟',flush=True)
     data=build(histories(src,audit),audit)
@@ -432,5 +463,10 @@ def main():
     with (dest/'年度比较.csv').open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.writer(f);w.writerow(['检验年度','训练信号截止','训练样本','固定形态收益%','滚动一只%','潜力精选%','连板观察%'])
         for y,h in result['folds'].items():w.writerow([y,h['lastTrain'],h['n']]+[t['years'][y] for t in result['models'].values()])
-    print('V96RESULT '+plain(result));print(dest)
+    output=dest/'V96_Report.html'
+    output.write_text(local_report(result),encoding='utf8')
+    print('全期检验完成，结果保存在',dest)
+    if sys.platform=='darwin':
+        import subprocess
+        subprocess.run(['/usr/bin/open',str(output)],check=False)
 if __name__=='__main__':main()
