@@ -1,0 +1,45 @@
+name: Preserve research dashboard
+on:
+  workflow_run:
+    workflows: ["V96 locked daily observations"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: stock-home-layout-only
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Restore only a missing dashboard include after the Mac generates a new page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          from pathlib import Path
+          path=Path("index.html")
+          src=path.read_bytes()
+          end=b'</script></html>'
+          tag=b'<script src="./desk96.js"></script>'
+          if tag not in src:
+              assert Path('desk96.js').is_file() and src.count(end)==1 and b'function switchTab()' in src
+              result=src.replace(end,b'</script>'+tag+b'</html>')
+              assert result.replace(tag,b'')==src
+              path.write_bytes(result)
+          PY
+          git diff --quiet -- index.html && exit 0
+          git add -- index.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Restore navigation following report refresh'
+          gh auth setup-git
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
