@@ -193,7 +193,7 @@ def build(seq,audit):
             if isinstance(a,str):
                 if i==len(dates)-1:reject[i][a]+=1
             else:pool[i].append(a)
-    audit.update(symbols=len(tapes),first=dates[0],through=dates[-1],sessions=len(dates))
+    audit['symbols']=len(tapes);audit['first']=dates[0];audit['through']=dates[-1];audit['sessions']=len(dates)
     return dates,tapes,pool,[a/max(n,1) for a,n in (width[d] for d in dates)],events,reject
 def forward(t,i,h):
     r=t.at(i);mult=1
@@ -416,6 +416,7 @@ def main():
         if '--sample' in sys.argv:
             result=research(data,audit,False);print('V96RESULT '+plain(result),flush=True)
             print('daily schema',len(public_meta(page,data[0][-1])[0]),'shortlist',len(data[2][len(data[0])-1]))
+            print('V96DAY '+plain(daily(data,page,names,dt.datetime.now(CN),{'version':'9.6'})))
         else:
             path=ROOT/'v96-ledger.json'
             old=json.loads(path.read_text('utf8')) if path.exists() else dict(version='9.6')
