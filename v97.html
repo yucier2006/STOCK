@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>震仓与破位 · V9.7 实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:18px;background:#f3f6f2;color:#153e39;font:16px/1.65 system-ui,"PingFang SC",sans-serif}header,section{padding:clamp(16px,3vw,32px);border-radius:20px;background:white;margin:16px 0}header{background:#103f3d;color:#fff}header small{color:#a1e4ce}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(26px,5vw,38px)}h2{font-size:22px}nav{display:flex;gap:7px;flex-wrap:wrap}a,select{background:#e1eee9;padding:9px 12px;color:#105c4e;text-decoration:none;border-radius:9px;font-weight:600;border:0;font-size:15px}a:hover,a:focus{background:#b9e5d9}.line{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:12px}article{border:1px solid #dfeae7;padding:15px;border-radius:14px}small,.sub{color:#536963;font-size:14px}.warn{background:#fff4dc;color:#78420f;padding:12px;border-radius:9px}.scroll{overflow:auto;margin:10px 0}table{border-collapse:collapse;white-space:nowrap;font-size:14px;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e2ebe7;padding:10px;text-align:right}th{background:#edf5f2}td:first-child,th:first-child{position:sticky;left:0;background:#f7faf8;text-align:left}summary{cursor:pointer;font-weight:600;padding:10px 0}b{color:#00725a}section:target{outline:2px solid #13987b}
+</style>
+<nav><a href="./">← 沪深盘后观察</a><a href="v96.html">V9.6 原版</a></nav>
+<header><small>HARRY　/　V9.7　独立实验</small><h1>震仓还是破位？</h1>先记录信号，五个交易日后再判断。三组历史模拟均亏损，仅供研究。<div id="status" aria-live="polite">读取收盘记录中…</div></header>
+<nav><a href="#picks">今日潜力股</a><a href="#watch">妖股潜伏观察</a><a href="#shake">疑似最后震仓</a><a href="#review">锁定复盘</a><a href="#study">回测对比</a></nav>
+<section><div class="line"><strong>查看锁定日 · 北京时间</strong><select id="days" aria-label="选择信号日"><option>等待首次锁定</option></select></div><div id="note" class="sub"></div></section>
+<div id="lists"></div><section id="review"><h2>锁定复盘</h2><div id="result"></div><p class="sub">以信号收盘为基准，按市场交易日计算。网站用原始价格，除权可能影响结果。— 表示尚未到期或数据不全。涨幅不等于模拟交易收益。</p></section>
+<section id="study"><h2>滚动样本外回测</h2><div id="stats"></div>
+<p>金健米业 · 2026 年 8 月 11 日进入震仓组，12、13 日进入潜伏组。14 日收盘 5.87 元，仍在 5.80 元支撑之上，但估计破位率 34.32%，未通过过滤。17 日高开 7.67%，超出模拟准入范围。本例参与了规则设计，不能用它证明预测有效。</p>
+<details><summary>新手讲解 · 如何理解风险和收益？</summary>
+<p>先找放量突破前 20 日高点、距涨停 3–12 日、股价 5–20 元的主板股票。支撑取涨停开盘与前平台高点中的较高者。用板后成交峰值衡量缩量。量价不能证明有人洗盘。</p>
+<p>未来五天任一收盘低于支撑 2% 以上或较信号跌至少 6% 算破位。没有破位且第五天收涨至少 3% 算修复。其他为未定向。按离支撑距离、缩量、收盘位置、放量和新低等六项分组，历史频率用本组总体 40 个等效样本平滑。破位率高于组均值则过滤，再按修复率减破位率排序。估计值并非个股的确定概率。</p>
+<p>2010 年起每年用过去三年训练，剔除不足五日的标签。旧版复用原始信号。每组独立模拟，最多 15 仓，每笔最多 1/15，次日开盘在 −2% 至 +3% 范围内、未触及止损且可交易才入场。单边成本 0.25%，收盘触发止损、12% 止盈或 8% 回撤后次日尝试退出，通常第五日收盘退出。停牌与跌停可能延后。仓位差异影响回撤。</p>
+<p>历史缺逐日总市值，未套用实时市值筛选。线上只锁定可核实名称、价格、非 ST 且总市值不超过 100 亿的股票，缺失不补猜。网站日线缺历史 ST 和除权标记，线上与回测有差异。锁定窗口为收盘 15:15 至次日 09:15，未收到数据不补造。2027 年起沿用截至 2026-12-25 的参数，直至另行训练。</p></details></section>
+<script>
+const $=id=>document.getElementById(id),names=['今日潜力股','妖股潜伏观察','疑似最后震仓'],ids=['picks','watch','shake'],info=['已转强 · 最多 3 只','缩量回调，等待确认 · 最多 15 只','回落 2%–6%，可能继续跌 · 最多 10 只'],esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),pct=x=>x==null?'—':x.toFixed(2)+'%',price=x=>(x/100).toFixed(2);
+function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function render(b,d){
+let a=b.locks[d],rev=b.reviews[d]||{},rows=[];
+$('note').textContent=a?'锁定于 '+a.time+' · 行情 '+a.valid+' 只 · 资料未核实 '+a.missing+' 只 · 参数 '+a.year:'暂无事前锁定，请勿将历史回测当成今日名单';
+$('lists').innerHTML=names.map((n,i)=>{
+let g=a?.groups[i]||[];
+return '<section id="'+ids[i]+'"><div class="line"><h2>'+n+'</h2><b>'+(a?d+' · '+g.length+' 只':'待锁定')+'</b></div><p class="sub">'+info[i]+'</p><div class="grid">'+(g.map(x=>{
+let r=rev[x.code]||{};rows.push([x.name,n,...[1,3,5,10].map(h=>pct(r[h])),r.outcome||'—']);
+return '<article><h3>'+esc(x.name)+' <small>'+esc(x.code.slice(2))+'</small></h3>收盘 '+price(x.p)+' 元　'+pct(x.change)+'<br>支撑 '+price(x.base)+' 元 · 板后 '+x.age+' 日<br>成交量为前期峰值的 '+pct(x.vol)+'<br><small>同类 '+x.n+' 例 · 平滑后五日估计</small><br>修复 '+pct(x.rise)+'　破位 '+pct(x.fall)+'</article>'}).join('')||(a?'本日没有通过筛选的股票。':'等待首次有效记录。'))+'</div></section>'}).join('');
+$('result').innerHTML=rows.length?table(['股票','名单','次日','3 日','5 日','10 日','五日判定'],rows):'所选日期暂无可复盘股票。'
+}
+async function get(f){let r=await fetch(f,{cache:'no-store'});if(!r.ok)throw Error();return r.json()}
+function jump(){document.getElementById(location.hash.slice(1))?.scrollIntoView()}
+render({locks:{},reviews:{}},'');
+get('v97-ledger.json').then(b=>{
+let days=Object.keys(b.locks).sort().reverse();$('status').textContent='行情截至 '+(b.through||'等待同步')+' · 最近锁定 '+(days[0]||'暂无')+(b.pending?' · '+b.pending.date+' 有 '+b.pending.count+' 只资料待核':'');
+if(days.length){$('days').replaceChildren(...days.map(d=>new Option(d,d)));$('days').onchange=()=>render(b,$('days').value);render(b,days[0])}
+let prev=days.find(d=>d<b.through&&b.locks[d].groups.some(g=>g.length));
+if(prev){let btn=document.createElement('button');btn.textContent='查看上次有名单的复盘 · '+prev;btn.onclick=()=>{$('days').value=prev;render(b,prev);$('review').scrollIntoView()};$('review').prepend(btn)}
+jump()}).catch(()=>$('status').textContent='锁定记录读取失败，请刷新重试');
+get('study97.json').then(s=>{
+let map={'95P':'V9.5 严选 P','95Y':'V9.5 预警 Y','96':'V9.6 实验精选'};
+$('stats').innerHTML='<p>'+s.start+' 至 '+s.last+' · 14 个年度窗口</p><p class="warn">过滤减少了破位样本，但没有提高震仓组交易胜率。提前发现不代表能够买入。</p>'+table(['独立组别','信号','平仓','胜率','净收益','最大回撤','平均仓位','次日四板','可入场四板','提前1–5日'],Object.entries(s.models).map(([k,x])=>[map[k]||k,x.signals,x.closed,pct(x.win),pct(x.total),pct(x.dd),pct(x.exp),x.hits4,x.entered4,x.lead5]))+'<p class="sub">四板按连续四个涨停的首日计，提前 1–5 日按事件去重。手机可横滑表格。</p>'+table(['震仓样本','可判断','五日破位','五日修复'],['震仓未过滤',names[2],'震仓被排除'].map(k=>[k,s.models[k].mature,pct(s.models[k].broken),pct(s.models[k].repair)]));jump()
+}).catch(()=>$('stats').textContent='回测表加载失败')
+</script></html>

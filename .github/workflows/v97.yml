@@ -1,0 +1,35 @@
+name: Independent V97 paper watch
+on:
+  push:
+    branches: [main]
+    paths: ['V97.py','weights97.json','index.html','stock-bars-*.json','stock-history.txt','.github/workflows/v97.yml']
+  schedule:
+    - cron: '47 7,8,10,12,14,16,19,22,23 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: v97-independent
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -I V97.py
+      - name: Publish only the independent ledger
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- v97-ledger.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh three V9.7 paper lists and outcomes'
+          gh auth setup-git
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

@@ -69,6 +69,7 @@ const all=keys.map((x,j)=>[x==='home'?'旧版对照 · 原每日精选':names[j]
 desk.innerHTML='<div class="line"><div class="brand">'+brand+'</div>'+top+'</div>'+
 '<div class="market"><div><div class="eyebrow">北京时间　'+safe(d)+'　·　收盘行情</div><h1>市场情绪 · '+safe(phase)+'</h1><a href="#brief92">查看今日市场复盘 →</a></div><div><div class="hbar"><span>主板样本上涨占比</span><b class="value">'+(100*m.up/total).toFixed(2)+'%</b></div><div class="meter">'+bar.map(([t,n,c])=>'<span style="flex:'+n+';background:'+c+'"></span>').join('')+'</div><div class="hbar">'+bar.map(([t,n,c])=>'<span><i class="dot" style="background:'+c+'"></i>'+t+' '+n+'</span>').join('')+'</div></div></div>'+
 '<h2>每日先看这三项</h2><div class="three">'+tile(0,'正在核对盘后锁定记录…','每日 0–3 只')+tile(1,'九阳、西安、一鸣、峨眉山四类形态。'+(f?'最新记录 '+f.cards.length+' 个观察案例。':''),day95||'四型观察')+tile(2,'按原始锁定名单，核对次日开盘、最高、最低和收盘。','按交易日核对')+'</div>'+
+'<div style="margin-top:16px;padding:16px;background:#e1f1ed;border-radius:16px"><strong>V9.7　震仓与破位 · 实验研究</strong><p style="font-size:14px;margin:6px 0 12px">三组历史模拟均亏损，仅跟踪验证。上方仍为原版。</p>'+links([['今日潜力股','./v97.html#picks'],['妖股潜伏观察','./v97.html#watch'],['疑似最后震仓','./v97.html#shake'],['锁定复盘','./v97.html#review'],['回测对比','./v97.html#study']])+'</div>'+
 '<h2>市场与研究</h2><div class="rows">'+
 row(4,'热点板块与政策新闻','新闻检查时间　'+(N91.at||'待更新'),links([['板块与市场','#brief92'],['重要新闻','#news91'],['政策风向','#pol91'],['个股公告','#stocks91']]))+
 row(5,'风险预警','风险观察截至 '+(F94.latest||'待核')+'，查看形态风险和落选原因。',links([['风险预警','#v94'],['形态与止损','#v95'],['筛除原因','./v96.html#daily']]))+
