@@ -1,0 +1,52 @@
+name: V96 locked daily observations
+on:
+  push:
+    branches: [main]
+    paths: ['index.html','stock-bars-*.json','stock-history.txt','.github/workflows/v96-paper.yml']
+  schedule:
+    - cron: '25 8,11,15,19,23 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: v96-ledger-main
+  cancel-in-progress: false
+jobs:
+  daily:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Freeze new post-close signals, refresh outcomes and preserve original tabs
+        run: |
+          python3 -I V96.py --test
+          python3 -I V96.py --daily
+          python3 -I - <<'PY'
+          import json, subprocess, pathlib
+          p=pathlib.Path('index.html')
+          html=p.read_text(encoding='utf8')
+          if 'id="v96-entry"' not in html and html.count('<nav id="tabs">')==1:
+              html=html.replace('<nav id="tabs">','<a id="v96-entry" href="./v96.html" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0;padding:16px 20px;background:#123e40;color:#fff;border-radius:14px;text-decoration:none"><strong>V9.6　每日潜力精选　↗</strong><span style="font-size:13px;color:#d2f1e5">0–3 只 · 盘后锁定 · 次日复盘 · 回测成绩</span></a><nav id="tabs">',1)
+              p.write_text(html,encoding='utf8')
+          old=json.loads(subprocess.check_output(['git','show','HEAD:v96-ledger.json']))
+          new=json.loads(pathlib.Path('v96-ledger.json').read_text(encoding='utf8'))
+          assert all(new['locks'].get(d)==x for d,x in old['locks'].items()),'Refuse changes to previous selections'
+          assert new['through']>=old['through']
+          for d,x in new['locks'].items():
+              assert x['date']==d and len(x['picks'])<=3 and not (x['width']<36 and x['picks'])
+              assert all(500<=s['p']<=2000 and 0<s['cap']<=100 for s in x['picks'])
+          print('V96 paper status',new['through'],len(new['locks']),'locked days')
+          PY
+      - name: Commit only the V9.6 ledger and keep the navigation link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- v96-ledger.json index.html
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'V9.6 post-close lock and review'
+          gh auth setup-git
+          git push origin HEAD:main
