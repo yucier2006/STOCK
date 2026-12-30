@@ -1,18 +1,20 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>每日潜力精选 · V9.6 | 沪深盘后观察</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>潜力观察 · V9.6 | 沪深盘后观察</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#173338;background:#f3f5f1;font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1080px;margin:auto;padding:22px 16px 60px}header,nav,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{margin:0 0 18px;letter-spacing:.06em}small,.muted,footer{font-size:13px;color:#526a69}a{color:#085d58;text-decoration:none}a:hover{text-decoration:underline}section,.panel{padding:23px;background:white;border:1px solid #dce5de;border-radius:19px;margin:17px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,4vw,36px)}h2{font-size:20px}h3{font-size:18px}p:last-child{margin-bottom:0}.panel{background:#113d40;color:white;border:none;padding:26px}.panel p,.panel small{color:#c3e5db}nav{justify-content:flex-start}nav a,button,select,.pill{border:1px solid #c9ddd7;background:#fff;border-radius:9px;color:#115a54;padding:8px 13px;font:inherit;cursor:pointer}.pill{font-size:12px;background:#e9f5ec;padding:4px 9px}.stats,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,242px),1fr));gap:12px}.stats{grid-template-columns:repeat(3,1fr);margin-top:20px}.stats b{display:block;font-size:24px}.stats div{border-left:1px solid #57817c;padding-left:14px}.cards article,.quiet{border-radius:12px;padding:17px;background:#f3f6f2;overflow-wrap:anywhere}.quiet{border-left:4px solid #b49657}.cards article p{font-size:14px}.sc{overflow:auto;max-height:510px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:10px 12px;border-bottom:1px solid #e5eee8}th{color:#45605c;background:#f4f8f5;position:sticky;top:0}td:first-child,th:first-child{text-align:left}tbody tr.focus{background:#def1e9;font-weight:600}.down{color:#086c56}.up{color:#a53b2e}summary{font-weight:600;color:#195a54;cursor:pointer;margin:12px 0}details{margin-top:10px}.gap{margin-top:15px}.warn{color:#835013;background:#fff4dd;padding:12px;border-radius:10px}code{overflow-wrap:anywhere}
 @media(max-width:620px){main{padding:14px 11px}section,.panel{padding:16px}.stats b{font-size:18px}.stats div{padding-left:7px}nav{gap:6px}nav a{font-size:13px;padding:7px}td,th{padding:8px}.stats{gap:6px}h2{font-size:18px}}
 </style>
 <main><header><a href="./#home">← 沪深盘后观察</a><small>沪深主板　/　独立模拟　V9.6</small></header>
-<nav><a href="#picks">每日精选</a><a href="#review">次日复盘</a><a href="#study">历史检验</a><a href="#read">读懂数据</a><a href="v95-watch.html">四型观察 ↗</a></nav>
-<div class="panel" id="picks"><div class="bar"><h1>每日潜力精选</h1><select id="days" aria-label="选择锁定日期" hidden></select></div><div id="hero" aria-live="polite">正在读取锁定记录…</div></div>
-<div id="daily"></div>
+<nav><a href="#picks">每日观察</a><a href="#review">次日复盘</a><a href="#study">历史检验</a><a href="#read">读懂数据</a><a href="v95-watch.html">四型观察 ↗</a></nav>
+<div class="panel" id="picks"><div class="bar"><h1>每日潜力观察</h1><select id="days" aria-label="选择锁定日期" hidden></select></div><div id="hero" aria-live="polite">正在读取锁定记录…</div></div>
+<div class="warn"><b>保留模拟，不作买入推荐。</b> 2013–2026 年的 14 个检验年度里，V9.6 精选组只有 1 年盈利。<a href="#study"> 查看同条件对比 ↓</a></div><div id="daily"></div>
 <section id="review"><h2>次日复盘</h2><div id="results">等待已锁定的交易日。</div></section>
 <section id="study"><h2>历史检验</h2><div id="history">正在核对回测范围…</div>
-<details open><summary>旧版报告中的成绩</summary>
+<details open><summary>旧版原报告中的成绩（各自规则）</summary>
 <div id="old"></div><p class="muted gap">来自 V9.5 研究报告。2010 年起的原始数据，2013 年起逐年检验，截至 2026 年 12 月 25 日。94T、95A 每天最多 1 只，95P 最多 3 只。95Y 只按连板潜力排序。不同年份、仓位、交易规则的数据不能直接判断优劣。</p></details>
 </section>
-<section id="read"><h2>第一次看，先看这三件事</h2>
+<section id="legacy"><h2>为什么旧版改叫「旧版对照」？</h2><p>原「每日精选」合并 V8.4 和 V8.9 两份观察名单，包含对照组。两版条件不同，有些股票不符合 5–20 元、市值不超过 100 亿元的要求。</p>
+<p>核对 2026 年 12 月 22–29 日的 6 个信号日，截至 12 月 30 日收盘。按股票和信号日去重，40 条记录中 14 涨、2 平、24 跌，次日收盘平均 −1.81%，其中 9 条跌幅达到 5% 或更多。</p>
+<small>剔除了含样例的 12 月 21 日。次日涨跌按前后两日收盘计算，未计费用。样本还小，暂时只能解释这一段表现。</small></section><section id="read"><h2>第一次看，先看这三件事</h2>
 <p><b>1　看日期。</b>按北京交易日显示。收盘后才筛选，截止次日 09:15。记录只写一次。未生成、行情不全和主动空选分开显示，休市不编名单。</p>
 <p><b>2　看为什么入选。</b>只在网站覆盖的沪深主板日线中选。锁定时核对名称、现价 5–20 元、总市值不超过 100 亿元，剔除 ST 及退市标识。涨幅为正、收盘不低于开盘并站上或回到五日均线，MACD 柱改善、KDJ 未过热。市场上涨占比低于 36% 时不选。最多 3 只，允许 0 只。</p>
 <p><b>3　看次日结果。</b>收盘涨幅与盘中最高都从信号日收盘算起。开盘到收盘的变化只用来观察，盘中高点不当作收益。开盘符合条件也不能保证买到。昨日涨跌与历史胜率是两回事。</p>
@@ -22,7 +24,7 @@
 </section><footer>仅模拟研究　·　没有连接券商，也不会下单。旧版信号、账户和复盘独立保留。<button id="reload">重新读取</button></footer></main>
 <script>
 const el=id=>document.getElementById(id),esc=x=>String(x??'—').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a])),n=x=>Number.isFinite(x)?x.toFixed(2):'—',pc=x=>Number.isFinite(x)?n(x)+'%':'—',sum=a=>a.reduce((u,v)=>u+v,0),mean=a=>a.length?sum(a)/a.length:null,rate=(a,test)=>pc(a.length?100*a.filter(test).length/a.length:null);
-function table(h,rows){if(!rows.length)return '<p class="muted">暂时没有可核对的记录。</p>';return '<div class="sc"><table><thead><tr>'+h.split(' ').map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr'+(r[0]==='潜力精选'?' class="focus"':'')+'>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function table(h,rows){if(!rows.length)return '<p class="muted">暂时没有可核对的记录。</p>';return '<div class="sc"><table><thead><tr>'+h.split(' ').map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr'+(r[0].includes?.('精选')&&r[0]!=='V9.4 精选'?' class="focus"':'')+'>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
 function cards(a){return '<div class="cards">'+a.map(x=>'<article><span class="pill">'+esc(x.kind)+'</span><h3 class="gap">'+esc(x.name)+'　<small>'+esc(x.code)+'</small></h3><p>收盘 '+n(x.p/100)+' 元　当日 '+pc(x.day)+'<br>五日 '+pc(x.five)+'　量比 '+n(x.vr)+'<br>总市值 '+n(x.cap)+' 亿元<br>近十日涨停 '+esc(x.boards)+' 次'+(x.pair?' · 双板条件齐全':'')+'</p><p>次日模拟开盘区间 '+n(Math.max(500,Math.ceil(.98*x.p),x.stop+1)/100)+'–'+n(Math.min(2000,Math.floor(1.03*x.p))/100)+' 元<br>收盘风险基础线 '+n(x.stop/100)+' 元</p><small>'+esc(x.sector)+' · 行业上涨 '+pc(x.power)+'<br>'+esc(x.news?.join(' / ')||'新闻待核，不能排除风险')+'</small></article>').join('')+'</div>'}
 
 let book={locks:{},reviews:{}};
@@ -68,9 +70,20 @@ async function init(){
  apply(got);apply(await fetchData('v96-ledger.json',true));
  if(!book.through)el('hero').textContent='暂时无法读取记录，请稍后重新读取。';
 }
+function compare(r){
+ const g=r.comparison;if(!g)return '';
+ const cols=[['94T','V9.4 精选'],['95A','V9.5 单只'],['95P','V9.5 限价组'],['single','V9.6 单只'],['select','V9.6 精选'],['95Y','V9.5 连板预警'],['alert','V9.6 连板排序']];
+ let view=cols.map(([k,label])=>{let m=g.models[k];return [label,m.closed,pc(m.up),pc(m.win),pc(m.total),pc(m.dd),pc(m.exp),m.original4]});
+ return '<h3 class="gap">同条件比较 · 2013 年初至 2026 年 12 月 25 日</h3>'+
+ '<p>用旧版存档的信号，统一套用 V9.6 的模拟开盘区间、仓位、止损和退出规则。旧版原始报告保留在下方。</p>'+
+ table('信号来源 平仓 次日上涨 平仓胜率 累计收益 最大回撤 平均仓位 四板命中',view)+
+ '<p class="gap"><b>V9.6 精选组亏损更大。</b>平均仓位和交易次数也明显增加。即使交易成本降到零，累计收益仍为 '+pc(g.models.select.noCost)+'。</p>'+
+ '<p class="muted">上表在旧版 '+g.ref+' 次四板事件中查找提前一日的信号。下方独立回测按日线估算连续四天涨停，检出 '+g.all4+' 起，与旧表重合 '+g.overlap+' 起。两种口径分开看。</p>'+
+ '<details><summary>查看训练资料和同日候选对照</summary><p>历史日线从 '+esc(r.audit.first)+' 起，覆盖 '+r.audit.sessions+' 个交易日、'+r.audit.symbols+' 个代码。排除 '+r.audit.wrong_code+' 行代码不符和 '+r.audit.invalid+' 行无效数据，未插值补齐。</p><p>按 '+g.matchedDays+' 个有次日数据的入选日等权，精选次日平均 '+pc(g.selected)+'，同一天通过基础形态筛选的全部股票平均 '+pc(g.common)+'。这组比较未扣费。</p></details>';
+}
 async function historyData(){
  const [sample,full]=await Promise.all([fetchData('v96-sample.json'),fetchData('v96-history.json')]);
- el('history').innerHTML=(full?.source==='BS'?report(full):'<p class="quiet">2010 年起全期检验尚无已核实结果。下面单列可复核的短样本，未用它替代全期。</p>')+(sample?report(sample):'<p>短样本暂时无法载入。</p>');
+ el('history').innerHTML=(full?.source==='BS'?compare(full)+report(full):'<p class="quiet">2010 年起全期检验尚无已核实结果。下面单列可复核的短样本，未用它替代全期。</p>')+(sample?'<details><summary>另看网站短样本 · 2025–2026 年</summary>'+report(sample)+'</details>':'<p>短样本暂时无法载入。</p>');
 }
 el('days').onchange=draw;el('reload').onclick=()=>location.reload();init();historyData();
 </script></html>
