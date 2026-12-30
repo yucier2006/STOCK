@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>四种启动形态 · V9.5 独立观察</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#1b3933;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1110px;margin:auto;padding:16px 24px 52px}a{color:#146454;font-weight:600;text-underline-offset:4px}button,select{background:white;border:1px solid #cbded6;padding:9px 14px;font:inherit;color:#134a3e;border-radius:11px;cursor:pointer}button:hover{border-color:#14715d}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e99c39;outline-offset:3px}header{background:#103f36;padding:28px 30px;border-radius:21px;color:white;position:relative;overflow:hidden}header>div{position:relative}header svg{position:absolute;right:0;bottom:0;height:100%;width:43%;opacity:.45}h1,h2,h3,p{margin:0 0 7px}h1{font-size:clamp(28px,4.4vw,42px);letter-spacing:.02em}h2{font-size:21px}h3{font-size:20px}header small{color:#c4efae;letter-spacing:.09em;font-weight:650}header p{color:#deeee5;margin:0}small,footer,.dim{font-size:14px;color:#536963}nav,.row,.choice{display:flex;align-items:center;flex-wrap:wrap;gap:10px}nav,.row{justify-content:space-between}nav{margin:0 0 15px;font-size:14px}nav a{text-decoration:none}nav button{padding:5px 11px}#info{padding:16px 0 4px}section,article{padding:21px;background:white;border:1px solid #dce5dd;border-radius:16px;min-width:0;overflow-wrap:anywhere}section{margin:16px 0}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.tiles button{text-align:left;display:block;min-width:0;padding:14px 16px;border-radius:15px}.tiles b,.tiles small,.tiles strong{display:block}.tiles strong{font-size:28px;font-weight:620}.tiles strong small{font-size:14px;display:inline}.tiles b{font-size:17px}.tiles [aria-pressed=true],.choice [aria-pressed=true]{background:#105d4f;color:white;border-color:#105d4f}.tiles [aria-pressed=true] small{color:#daf0df}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:14px}article{display:flex;flex-direction:column;gap:9px;border-top:4px solid #b97e27}article.yes{border-top-color:#10755f}article.no{border-top-color:#a3b4ac}.tag{border-radius:6px;padding:3px 8px;display:inline-block;font-size:13px;font-weight:650;color:#815511;background:#fff2d9}.yes .tag,.good{color:#135e4c;background:#e2f4eb}.no .tag{color:#546864;background:#ebeeee}.data{background:#f3f6f2;padding:12px 14px;border-radius:12px;font-size:14px}.data b{color:#135d4b}.warn{background:#fff2dc;color:#794912;border-radius:12px;padding:10px 14px;font-size:14px}.good{padding:10px 14px;border-radius:12px}.read{font-size:15px}.read b,summary{color:#0b6254}summary{font-weight:600;cursor:pointer}details{padding-top:9px;border-top:1px solid #e1e9e2;font-size:14px}details p{margin-top:8px}article details:last-child{margin-top:auto}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:right;padding:8px;border-bottom:1px solid #dee7df}th:first-child,td:first-child{text-align:left}thead{background:#f4f7f5;color:#38584b}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center}figure{margin:0;min-width:0}figure svg{width:100%;display:block}figcaption{color:#49695f;font-size:13px}.choice{margin:12px 0}.choice button{font-size:15px;padding:7px 13px}.small{font-size:14px}.compact{margin:16px 0 10px}footer{margin:18px 3px}#samples{scroll-margin-top:12px}.price{font-size:24px}.copy{margin:0}.copy span{color:#557369;font-size:13px}.label{font-weight:700;font-size:13px;letter-spacing:.06em;color:#376659}
+@media(max-width:730px){main{padding:12px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tiles button{padding:11px 14px}.tiles strong{font-size:23px}.grid,.cards{grid-template-columns:1fr;gap:12px}section,article,header{padding:16px}header svg{opacity:.16}h2{font-size:19px}nav{gap:7px;font-size:13px}nav button{font-size:13px}header p{font-size:14px}#info{padding:12px 0 0}.choice{gap:6px}.choice button{padding:6px 10px}}
+</style></head>
+<body><main>
+<nav><a href="./#home">← 沪深盘后观察</a><a href="./#v95">原始日报</a><a href="#samples">看四个案例</a><button id="reload">刷新</button></nav>
+<header><svg viewBox="0 0 400 175" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"><g stroke="#9fceaa" fill="none" stroke-width="1.8"><path d="M0 135L62 84 105 112 143 100 194 136 234 115 265 121 328 54 349 68 400 16"/><path d="M0 127Q95 71 156 119T286 99T400 59" opacity=".65"/></g><g stroke="#b3e49f" stroke-width="9"><path d="M194 133v-9m40-1v-13m31 16v-9m25-8v-24m25-6v-16m50-14v-24"/></g></svg><div><small>V9.5　 /　 独立研究</small><h1>四种启动形态</h1><p>看回调的深浅、成交量的变化，再看同行有没有一起走强。</p></div></header>
+<div class="row" id="info"><label>信号日　<select id="date" aria-label="北京交易日期"></select></label><span class="dim" id="stamp" role="status">读取原站日报中…</span></div>
+<div id="msg" aria-live="polite"></div><div id="board"></div>
+<section id="samples"><div class="label">2026　 /　 案例复盘</div><h2>涨停之前，哪一天值得回看？</h2><p class="dim">选择案例看启动前后的日线。先读浅色区域左侧，再揭开右侧事后走势。</p><div id="types" class="choice"></div><div id="study"></div></section>
+<section><h2>怎样读这份观察</h2><p>原站 V9.5 每个交易日筛查。这里按形态整理已发布的候选，零只表示日报没有列出该型，不能推断全市场没有相似股票。</p>
+<p>看「首次锁定」确认最初记录。「最新复核」可能受新闻和行业数据变化影响，保留两者的差异。预警、条件未通过以及事后走势都不算模拟买入。</p>
+<details><summary>筛选、新闻与风险说明</summary><p>基础研究关注沪深主板、非 ST、5 至 20 元、成交额至少 1,000 万元，日报另核当日总市值不超过 100 亿元。新闻沿用原站个股公告和行业标题，缺报时标记待核。行业上涨占比指其他成分股的表现，同走势组是统计近似。未过 45% 行业门槛不列为新增模拟买入。页面只解释信号，不重新改变分数。</p><p>量比是当日量与前五日平均量之比。收盘位置按（收盘－最低）÷（最高－最低）计算。缩量回调、急跌、长上影可能与吸筹、洗盘、震仓或散户解套压力有关，也可能源于需求不足或派发。日线不能识别账户或操盘意图。</p><p>四例参与了规则设计，不能用来计算预测成功率。V9.5 原报告 2013 年至 2026 年 12 月 25 日，95P 限价组累计 −6.75%，最大回撤 18.06%。当日行业、新闻快照并未覆盖全部历史。原始形态池覆盖四个案例，只有西安饮食进入 95Y，精选命中零只。</p></details></section>
+<footer>沪深盘后观察 · 仅作模拟研究　/　<a href="./#kline">完整 K 线</a>　<a href="./#news91">新闻中心</a>　<a href="./#v95">原版记录</a></footer>
+</main><script>
+'use strict';
+const hist=[[["0717","13.97","15.37","13.97","14.63","4.72","1589.56","3.96","10.02"],["0720","14.41","15.96","13.91","15.70","7.31","1797.08","4.48","14.01"],["0721","15.01","15.22","14.13","14.35","-8.60","1487.91","3.71","6.94"],["0722","13.61","14.60","13.61","14.35","0.00","1005.83","2.51","6.90"],["0723","14.05","14.15","13.61","13.80","-3.83","834.98","2.08","3.76"],["0724","13.88","13.88","12.98","13.00","-5.80","724.96","1.81","6.52"],["0727","12.95","13.35","12.79","13.23","1.77","491.71","1.23","4.31"],["0728","13.10","14.55","13.10","14.55","9.98","890.72","2.22","10.96"],["0729","15.44","16.01","15.20","16.01","10.03","557.57","1.39","5.57"],["0730","17.61","17.61","17.61","17.61","9.99","278.45","0.69","0.00"],["0731","17.44","19.37","17.00","19.37","9.99","2122.55","5.29","13.46"],["0803","19.37","21.31","18.40","21.31","10.02","3858.28","9.62","15.02"],["0804","20.00","23.32","20.00","21.69","1.78","4127.36","10.29","15.58"]],[["1201","10.84","10.90","10.72","10.80","-1.37","1519.29","2.88","1.64"],["1202","10.76","10.95","10.74","10.86","0.56","1457.88","2.77","1.94"],["1203","10.79","10.80","10.39","10.40","-4.24","2060.10","3.91","3.78"],["1204","10.36","10.44","10.18","10.18","-2.12","1506.14","2.86","2.50"],["1207","10.19","11.13","10.06","10.69","5.01","4422.19","8.39","10.51"],["1208","11.23","11.74","10.74","10.84","1.40","5915.14","11.23","9.35"],["1209","11.40","11.92","11.29","11.92","9.96","6359.32","12.07","5.81"],["1210","12.60","13.11","12.44","13.11","9.98","4804.58","9.12","5.62"],["1211","14.42","14.42","14.42","14.42","9.99","1755.45","3.33","0.00"],["1214","14.78","15.86","14.50","15.04","4.30","16799.08","31.88","9.43"],["1215","15.91","16.54","14.53","15.92","5.85","19533.03","37.07","13.36"],["1216","15.40","15.80","14.33","14.33","-9.99","8158.67","15.48","9.23"],["1217","13.50","14.97","12.90","13.60","-5.09","17830.54","33.84","14.45"]],[["0910","8.48","9.35","8.38","8.85","4.12","2000.82","2.63","11.41"],["0911","8.71","9.74","8.56","9.74","10.06","3327.62","4.37","13.33"],["0914","9.71","10.13","9.31","9.38","-3.70","3914.28","5.14","8.42"],["0915","9.44","9.85","9.06","9.44","0.64","3468.89","4.55","8.42"],["0916","9.38","9.49","9.17","9.29","-1.59","2130.42","2.80","3.39"],["0917","9.30","9.71","9.13","9.55","2.80","2489.42","3.27","6.24"],["0918","9.35","9.64","9.26","9.43","-1.26","1939.61","2.55","3.98"],["0921","9.40","9.53","9.36","9.50","0.74","1430.22","1.88","1.80"],["0922","9.44","9.68","9.28","9.54","0.42","1934.31","2.54","4.21"],["0923","9.53","10.03","9.49","9.76","2.31","2449.22","3.22","5.66"],["0924","9.63","9.95","9.39","9.39","-3.79","1715.33","2.25","5.74"],["0928","9.83","10.33","9.83","10.33","10.01","2462.81","3.23","5.32"],["0929","11.05","11.36","10.89","11.36","9.97","1911.89","2.51","4.55"],["0930","12.50","12.50","12.17","12.50","10.04","3496.08","4.59","2.90"]],[["1127","5.28","5.43","5.17","5.42","3.24","1001.64","1.96","4.95"],["1130","5.43","5.60","5.39","5.57","2.77","901.34","1.76","3.87"],["1201","5.54","5.57","5.45","5.52","-0.90","702.76","1.37","2.15"],["1202","6.07","6.07","6.07","6.07","9.96","1372.72","2.68","0.00"],["1203","6.29","6.52","5.92","6.19","1.98","6163.41","12.03","9.88"],["1204","5.93","6.10","5.61","5.67","-8.40","4464.57","8.71","7.92"],["1207","5.59","6.24","5.55","6.24","10.05","3203.14","6.25","12.17"],["1208","6.86","6.86","6.86","6.86","9.94","870.08","1.70","0.00"],["1209","7.55","7.55","7.55","7.55","10.06","1230.38","2.40","0.00"],["1210","8.30","8.31","8.13","8.31","10.07","6656.36","12.99","2.38"],["1211","9.14","9.14","9.14","9.14","9.99","1501.53","2.93","0.00"],["1214","10.05","10.05","9.81","10.05","9.96","16167.50","31.55","2.63"],["1215","10.60","10.75","9.82","9.97","-0.80","19802.83","38.65","9.25"]]];
+const sets=[
+ ['一鸣','缩量止跌','一鸣食品','605179','0728','八日高点回落超 11% 后，观察缩量企稳。','7 月 20 日到 24 日收盘从 15.70 跌到 13.00 元。27 日下探 12.79 元，收回到 13.23 元，收盘位于区间约 79% 处。成交量是前五日均量的 42%，换手 1.23%。','卖压减轻和买方观望都可能造成缩量。先看低点能否守住，再看量能能否恢复。','7 月 28 日收 14.55 元，成交量约为前一天的 1.81 倍。自此连收五板。只入形态池。'],
+ ['峨眉','放量回落','峨眉山 A','000888','1209','前一日涨超 3%，随后大幅波动，收盘靠近日内低位。','12 月 7 日涨 5.01%。8 日冲至 11.74 元，收 10.84 元，仍高于前收 10.69 元。振幅 9.35%，成交量为前五日均量的 2.70 倍，换手 11.23%。','长上影可能形成解套压力。能否收回上影高点，有助于区分买盘承接与冲高派发。','12 月 9 日收 11.92 元，越过前高，换手 12.07%。首轮三板，未达四板。只入形态池。'],
+ ['九阳','慢回调','九阳股份','002242','0928','首板后 3 至 12 日，观察支撑和缩量。','9 月 11 日首板开在 8.71 元，中间九个交易日最低 9.06 元。21 日只有首板成交量的约 43%，24 日缩量跌 3.79%，收在日内低点。','横盘可能消耗短线持有者的耐心。量降、守位只能说明卖压可能减弱，跌破支撑就要重看。','9 月 28 日再次涨停，收 10.33 元。这次量只有首板约 74%，间隔也超七日，不符合严格双板口诀。只入形态池。'],
+ ['西安','急跌','西安饮食','000721','1207','短期急跌至少 4.5%，结合量能与换手变化。','12 月 2 日一字涨停，4 日跌 8.40%，换手从 12.03% 降到 8.71%，当日最低 5.61 元，高于前期参考位 5.52 元。','急跌可能触发恐慌卖出。若继续破低，震仓解释就缺乏支持。这里守的是起涨前参考价，首板开盘价已经跌破。','12 月 7 日重回涨停。它进入了 95Y 预警，但未入精选，不能把后来的涨幅算作 95P 的收益。']
+];
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fixed=n=>Number(n).toFixed(2),fmt=d=>d.slice(0,2)+'/'+d.slice(2);
+function chart(rows,mark=-1){
+ if(!rows.length)return '';
+ const min=Math.min(...rows.map(r=>+r[3])),max=Math.max(...rows.map(r=>+r[2])),mv=Math.max(1,...rows.map(r=>+r[6]));
+ const step=388/rows.length,X=i=>56+step*(i+.5),Y=v=>14+132*(max-v)/(max-min||1);
+ let s='<svg role="img" aria-label="日线及成交量，红色收涨、绿色收跌，颜色比较当天开盘和收盘" viewBox="0 0 450 230" xmlns="http://www.w3.org/2000/svg" style="font:12px system-ui;fill:#4a665f">';
+ if(mark>=0)s+='<rect x="'+(56+mark*step)+'" y="0" width="'+(388-mark*step)+'" height="209" rx="5" fill="#fdf1dc"/>';
+ for(let i=0;i<4;i++){let n=min+i*(max-min)/3;s+='<path stroke="#dce5df" d="M53 '+Y(n)+'H444"/><text x="43" y="'+(Y(n)+4)+'" text-anchor="end">'+fixed(n)+'</text>';if(max===min)break}
+ rows.forEach(([d,o,h,l,c,,v],i)=>{
+  let col=+c>=+o?'#c4533a':'#008576',x=X(i),w=Math.min(19,step*.52);
+  s+='<g stroke="'+col+'" fill="'+col+'"><title>'+fmt(d)+' 开 '+o+' 高 '+h+' 低 '+l+' 收 '+c+' 成交 '+v+' 万股</title><path d="M'+x+' '+Y(h)+' V'+Y(l)+'"/><rect x="'+(x-w/2)+'" y="'+Math.min(Y(o),Y(c))+'" width="'+w+'" height="'+Math.max(1,Math.abs(Y(o)-Y(c)))+'"/><rect stroke="none" x="'+(x-w/2)+'" y="'+(205-37*v/mv)+'" width="'+w+'" height="'+(37*v/mv)+'"/></g>';
+  if(i%2===0&&i<rows.length-2||i===rows.length-1)s+='<text x="'+x+'" y="223" text-anchor="middle">'+fmt(d)+'</text>'
+ });return s+'<text x="10" y="194">万股</text></svg>'
+}
+let which=0,reveal=false;
+function example(){
+ const a=sets[which],h=hist[which],n=h.findIndex(r=>r[0]===a[4]),r=reveal?h:h.slice(0,n);
+ $('types').innerHTML=sets.map((v,i)=>'<button data-ex="'+i+'" aria-pressed="'+(i===which)+'">'+v[2]+'</button>').join('');
+ $('study').innerHTML='<div class="grid"><figure>'+chart(r,reveal?n:-1)+'<figcaption>红为收高于开，绿为收低于开。'+(reveal?'浅橙区从启动日开始。':'目前只显示启动前日线。')+'</figcaption></figure><div><small>2026 · '+a[3]+'　/　'+a[1]+'</small><h3>'+a[2]+'　'+fmt(a[4])+'</h3><p>'+a[6]+'</p><p class="dim">'+a[7]+'</p><button id="toggle">'+(reveal?'隐藏后续走势':'揭晓后续走势')+'</button></div></div>'+(reveal?'<p class="good">'+a[8]+'</p>':'')+'<details><summary>核对逐日价格、量能与换手</summary><div class="scroll"><table><thead><tr>'+['月日','开','高','低','收','涨跌%','量 / 万股','换手%','振幅%'].map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+r.map(t=>'<tr>'+t.map((x,i)=>'<td>'+(i?x:fmt(x))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
+ $('toggle').onclick=()=>{reveal=!reveal;example()}
+}
+function parse(raw){
+ const f=raw.match(/const\s+F95\s*=\s*(\{[^\n]*?\});\s*(?:\n|function)/);
+ if(!f)throw Error('日报结构待核对');
+ const z=JSON.parse(f[1]),dates=Object.keys(z.days||{}).filter(x=>/^\d{4}-\d\d-\d\d$/.test(x)).sort().reverse();
+ if(!dates.length)throw Error('暂无已发布的形态日报');
+ for(let d of dates){const a=z.days[d];if(!Array.isArray(a.cards)||!Array.isArray(a.names)||!Number.isInteger(a.n)||!a.cards.every(x=>x&&/^(?:sh|sz)\d{6}$/.test(x.c)&&+x.p>0&&typeof x.kind==='string'&&typeof x.reason==='string'))throw Error('候选记录不完整')}
+ const res={z,dates};
+ try{
+  const [days,dict]=JSON.parse(raw.split('const [kd,kdata]=')[1].split(', patches=')[0]),packs=JSON.parse(raw.split(', patches=')[1].split(';\n')[0]);
+  res.k={days,order:Object.keys(dict).sort(),packs}
+ }catch(e){}
+ return res
+}
+const type=x=>sets.findIndex(a=>x.kind.includes(a[0])),percent=n=>(n>0?'+':'')+fixed(n)+'%';
+function think(x,bar){
+ const fields=x.vol||'',v=fields.match(/量比\s*([\d.]+)/),drop=fields.match(/距五日高点\s*([+-]?[\d.]+)/),cost=fields.match(/相对三日估算成本\s*([+-]?[\d.]+)/);
+ const peer=(x.industry||'').match(/其他成分上涨\s*([\d.]+)%/),ratio=v?+v[1]:null;
+ let m=[];
+ if(ratio!=null)m.push(ratio<1?'量比低于 1，交易降温。可能是卖压减轻，也可能缺少买盘。':'量未缩到五日均量以下，换手活跃也可能伴随抛售。');
+ if(drop&&+drop[1]<-5)m.push('距近期高点较远，追高者可能在反弹时减仓。');
+ if(cost)m.push(+cost[1]<0?'低于三日估算成本，反弹时留意解套压力。':'处于三日估算成本附近或上方，留意短线获利回吐。');
+ if(bar&&+bar[2]>+bar[3]){
+ let pos=(bar[4]-bar[3])/(bar[2]-bar[3]);m.push('收盘位置 '+Math.round(pos*100)+'%。'+(pos>=.7?'价格收回较多，符合有承接的解释，仍需后续验证。':pos<.3?'收盘接近日低，当天承接偏弱。':'多空仍有分歧。'))
+ }
+ return {m:m.join('')||'量价线索不足。',sector:peer?+peer[1]<45?'同行上涨比例低于 45%，行业支持不足。':+peer[1]>=60?'六成以上同行上涨，仍需看个股自身强弱。':'行业达到观察门槛，留意后续能否持续。':'行业数据不够，暂不判断。'}
+}
+function news(x,date){
+ let list=[...new Set((x.news||[]).map(n=>String(n).trim()).filter(n=>n&&!n.includes('无匹配标题')&&/^\d{4}-\d\d-\d\d/.test(n)&&n.slice(0,10)<=date))];
+ const direct=list.filter(n=>n.includes('东财公告')||n.includes(x.name));
+ return '<details><summary>个股与行业消息 · '+list.length+' 条</summary>'+(list.map(n=>'<p><b>'+(direct.includes(n)?'公司线索':'行业背景')+'</b>　'+esc(n)+'</p>').join('')||'<p>暂无可核实的匹配标题，可能漏报。</p>')+'<p class="dim">按标题归类，未核实首次获取时刻。多篇公告可能涉及同一事件，行业消息不代表公司直接受益。</p></details>'
+}
+
+function bar(raw,j,t){
+ if(j<0)return;
+ let i=17*j;
+ const read=n=>{let z=0;for(let k=0;k<n;k++)z+=raw.charCodeAt(i++)*256**k;return z};
+ let [o,h,l,p]=[0,1,2,3].map(()=>read(3)/100),v=read(5);
+ if(l>0&&v>0&&o>=l&&p>=l&&o<=h&&p<=h)return [t.slice(5).replace('-',''),fixed(o),fixed(h),fixed(l),fixed(p),'',fixed(v/10000)]
+}
+let active=-1,record=null,current='',bars={},pending='',serial=0,failed='',busy=false;
+async function priceRows(k,date,cards){
+ if(!k||!cards.length)return {};
+ const index=k.days.indexOf(date);
+ if(index<0)return {};
+ const range=k.days.slice(Math.max(0,index-9),index+2),values={};
+ const files=k.packs.filter(a=>a[2].some(d=>range.includes(d)));
+ for(let [f,hash,ds] of files){
+  if(!/^stock-bars-[\w.-]+\.json$/.test(f))continue;
+  let pack=await read(f+'?v='+encodeURIComponent(hash),true);
+  for(let t of ds)if(range.includes(t)){
+   let bytes=atob(pack[t]);
+   if(bytes.length!==k.order.length*17)throw Error('日线不完整');
+   values[t]=bytes
+  }
+ }
+ let result={};
+ for(let x of cards){
+  let j=k.order.indexOf(x.c),get=t=>values[t]?bar(values[t],j,t):null,b=get(date);
+  if(!b||+b[4]!==+x.p)continue;
+  let h=[];
+  for(let r=index;r>=Math.max(0,index-9);r--){let v=get(k.days[r]);if(!v)break;h.unshift(v)}
+  result[x.c]={b,h,next:get(k.days[index+1]),day:k.days[index+1]};
+ }
+ return result
+}
+function card(x,d){
+ const y=bars[x.c],e=think(x,y?.b),i=type(x),locked=d.locked&&d.names.includes(x.name),watch=x.reason.includes('仅连板观察'),pass=x.reason==='可做模拟观察';
+ const label=locked?'首次入选':watch?'仅连板预警':pass?'复核符合 · 未锁定':'条件未通过';
+ let price='',later='';
+ if(y){
+  let [dt,o,h,l,c]=y.b;
+  price='<details><summary>信号日 K 线 · 收 '+c+' 元</summary><p>开 '+o+'　高 '+h+'　低 '+l+'　收 '+c+'</p>'+(y.h.length>1?chart(y.h)+'<small>截至信号日，红为阳线，绿为阴线。</small>':'')+'</details>';
+  let n=y.next;
+  if(n)later='<details><summary>事后核对 · '+esc(y.day)+'</summary><p>开 '+n[1]+'　高 '+n[2]+'　低 '+n[3]+'　收 '+n[4]+'</p><p>次开 '+percent(100*(n[1]/c-1))+'　最高 '+percent(100*(n[2]/c-1))+'　收盘 '+percent(100*(n[4]/c-1))+'</p><small>按信号日收盘直接比较，未调整除权和费用。仅复核最新卡片，不计入模拟盈亏。</small></details>';
+ }
+ return '<article class="'+(locked?'yes':watch?'':'no')+'"><div class="row"><span class="label">'+esc(x.kind.split('/')[0])+'</span><span class="tag">'+label+'</span></div><div class="row"><h3 class="copy">'+esc(x.name)+' <span>'+esc(x.c.slice(2))+'</span></h3><b class="price">'+esc(x.p)+'</b></div><div class="small">'+esc(x.reason)+'</div>'+
+ (i<0?'':'<div class="data"><b>形态依据</b>　'+sets[i][5]+'</div>')+
+ '<div class="read"><b>量价</b>　'+esc(x.vol)+'</div><div class="read"><b>持有人心理假设</b>　'+esc(e.m)+'</div><div class="read"><b>板块</b>　'+esc(x.industry)+'。'+e.sector+'</div>'+
+ (locked&&pass?'<div class="data">次开模拟区间 <b>'+esc(x.lo)+'–'+esc(x.hi)+'</b> 元<br>收盘止损基础线 '+esc(x.stop)+' 元，可能跳空。</div>':'')+
+ price+news(x,current)+later+'</article>'
+}
+function render(){
+ const {z,dates}=record,d=z.days[current];
+ const tiles=sets.map((q,i)=>'<button data-kind="'+i+'" aria-pressed="'+(active===i)+'"><small>'+q[0]+'型</small><b>'+q[1]+'</b><strong>'+d.cards.filter(x=>type(x)===i).length+' <small>只</small></strong></button>').join('');
+ let list=d.cards.filter(x=>active===-1||type(x)===active);
+ const warnings=[current!==dates[0]?'正在看历史信号。':'',dates[0]<z.market?'日报落后于站内日线，请等待原站同步。':'',z.errors?'部分原始日报未通过检查。':'',failed].filter(Boolean);
+ $('stamp').textContent='扫描 '+d.n.toLocaleString('zh-CN')+' 只 · 站内日线 '+z.market;
+ $('msg').innerHTML=warnings.map(x=>'<p class="warn">'+esc(x)+'</p>').join('');
+ $('board').innerHTML='<div class="tiles">'+tiles+'</div><div class="row"><div><b>首次锁定　'+esc(d.locked?(d.names.join('、')||'无'):'尚未锁定')+'</b><div class="dim">首次名单单独保留。下方展示最新复核，预警只作观察。</div></div><button data-kind="-1">查看全部</button></div>'+
+ '<h2 class="compact">'+(active===-1?'全部形态':sets[active][1])+' · '+list.length+' 只</h2>'+
+ (list.length?'<div class="cards">'+list.map(x=>card(x,d)).join('')+'</div>':'<section>这一天没有列出此类候选。可切换形态或日期，不补选。</section>')+
+ '<p class="dim">'+esc(pending)+'</p>'+
+ (d.log?.length?'<section><h2>原账户跟踪</h2>'+d.log.map(t=>'<div class="small">'+esc(t)+'</div>').join('')+'<small>沿用原日报状态，持有中的涨跌尚未结算。</small></section>':'')
+}
+async function select(date){
+ const j=++serial;current=date;bars={};failed='';pending='正在核对日线…';render();
+ try{
+  let price=await priceRows(record.k,date,record.z.days[date].cards);
+  if(j!==serial)return;bars=price;
+  pending=record.z.days[date].cards.some(x=>!price[x.c])?'部分日期没有可核对的增量 K 线，仍可查看原始量价记录。':''
+ }catch(err){if(j!==serial)return;pending='日线暂未读取成功，仍可查阅原始信号。'}
+ render()
+}
+async function read(url,json=false){
+ let ac=new AbortController(),id=setTimeout(()=>ac.abort(),18000);
+ try{
+  let r=await fetch(url,{cache:'no-store',signal:ac.signal});if(!r.ok)throw Error('HTTP '+r.status);
+  return json?await r.json():await r.text()
+ }finally{clearTimeout(id)}
+}
+async function reload(){
+ if(busy)return;busy=true;
+ const btn=$('reload');btn.disabled=true;btn.textContent='更新中';
+ try{
+  const next=parse(await read('./index.html'));
+  if(record&&next.dates[0]<record.dates[0])throw Error('等待发布');
+  let d=record&&current!==record.dates[0]&&next.dates.includes(current)?current:next.dates[0];
+  record=next;$('date').innerHTML=next.dates.map(t=>'<option>'+t+'</option>').join('');$('date').value=d;await select(d)
+ }catch(err){
+  failed='未能读取新版日报。'+(record?'当前保留上次读取的记录。':'请刷新或到原始日报核对日期。');
+  $('msg').innerHTML='<p class="warn">'+failed+'</p>';if(!record)$('stamp').textContent='暂未取得日报'
+ }finally{busy=false;btn.textContent='刷新';btn.disabled=false}
+}
+$('board').onclick=e=>{let t=e.target.closest('[data-kind]');if(t){let n=Number(t.dataset.kind);active=n===active?-1:n;render()}};
+$('date').onchange=e=>select(e.target.value);
+$('types').onclick=e=>{let b=e.target.closest('[data-ex]');if(b){which=Number(b.dataset.ex);reveal=false;example()}};
+$('reload').onclick=reload;
+example();reload();setInterval(()=>{if(!document.hidden&&!document.querySelector('details[open]'))reload()},900000);
+</script>
+</body></html>
