@@ -571,7 +571,7 @@ const versions92={'84':'V8.4 对照 A','89':'V8.9 合并','90':'V9.0 主模型'}
 function menu92(){if(!el('ws95')){let w=document.createElement('style');w.id='ws95';w.textContent='.wg95{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}.wc95{padding:16px;border-radius:12px;background:#f3f7f6;overflow-wrap:anywhere;min-width:0}.wc95 summary{cursor:pointer;color:#156354}.wc95 h3{margin:8px 0}.wc95 p{font-size:14px}';document.head.appendChild(w)}
  let btn=(k,n)=>'<button aria-pressed="'+(active===k)+'" data-tab="'+k+'">'+esc(n||names[keys.indexOf(k)])+'</button>';
  let group=(name,li)=>'<details '+(li.includes(active)?'open':'')+'><summary>'+name+'</summary><div>'+li.map(x=>btn(x)).join('')+'</div></details>';
- el('tabs').innerHTML=btn('brief92','每日智能复盘')+btn('home')+btn('v95')+btn('v94')+btn('kline')+btn('score92','模型成绩单')+btn('v90','AI 学习中心')+btn('overlap')+btn('ask')+btn('guide')+btn('review','V8.5 历史复盘')+group('新闻政策中心',['news91','pol91','stocks91'])+group('各版本详情',['daily','alert0','alert1','alert2','v89','sim91','history'])
+ el('tabs').innerHTML=btn('brief92','每日智能复盘')+btn('home')+btn('v95')+'<a href=v95-watch.html style=text-align:center;padding:10px;background:#d2efdf;border-radius:11px;text-decoration:none>四型观察</a>'+btn('v94')+btn('kline')+btn('score92','模型成绩单')+btn('v90','AI 学习中心')+btn('overlap')+btn('ask')+btn('guide')+btn('review','V8.5 历史复盘')+group('新闻政策中心',['news91','pol91','stocks91'])+group('各版本详情',['daily','alert0','alert1','alert2','v89','sim91','history'])
 }
 const rate92=x=>x==null?'—':(x>0?'+':'')+Number(x).toFixed(2)+'%';
 const name92=c=>kdata[c]?.[0]||c;
