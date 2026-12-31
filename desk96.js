@@ -150,15 +150,35 @@ article{padding:11px;background:#f2f7f8;border-radius:11px;font-variant-numeric:
 strong{display:block;font-size:21px}summary{color:#006863;cursor:pointer;font-weight:650;padding:6px 0}details{border-top:1px solid #dae6e6;padding-top:4px}
 select{padding:6px;border-radius:6px;background:white;color:#173e45}h4{margin:12px 0 2px}a{color:#006863}
 @media(max-width:760px){.grid{grid-template-columns:1fr 1fr}article{padding:8px}strong{font-size:18px}}
-</style><section><header><b>E组模拟实验中心</b><em>2027 上半年 · 仅模拟</em></header><div id="content">正在核对模拟账本…</div></section>`
+.bright{margin:12px 0;padding:13px;background:#fff9eb;border:1px solid #eed9aa;border-radius:12px}.bright b{font-size:16px;color:#724008}.winner{padding-top:10px;margin:9px 0;border-top:1px solid #eed9aa}.winner strong{color:#ad381d;font-size:18px}</style><section><header><b>E组模拟实验中心</b><em>2027 上半年 · 仅模拟</em></header><div id="content">正在核对模拟账本…</div></section>`
 const out=el.querySelector('#content'),esc=x=>String(x).replace(/[&<>"']/g,s=>'&#'+s.charCodeAt(0)+';'),money=x=>x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=x=>(x*100).toFixed(2)+'%'
 const titles=['E1 波动率＋相关性','E2 中盘组','E3 中盘增配','E4 组合组']
+function bright(row,i){
+ const stocks=new Map()
+ for(const [k,a] of (row?.accounts||[]).slice(0,3).entries()){
+  for(const [c,z] of Object.entries(a.book)){
+   if(!stocks.has(c))stocks.set(c,{c,name:z.name,lines:[],cost:0,value:0})
+   const x=stocks.get(c)
+   if(a.events.some(s=>s.startsWith(c+' 缺报价'))||!(z.price>0&&z.units>0&&z.cost>0)){x.skip=true;continue}
+   x.cost+=z.cost;x.value+=z.units*z.price/100;x.price=z.price/100
+   x.lines.push('E'+(k+1)+' · '+esc(z.date)+' 买入 · 持有 '+(i-z.start+1)+' 个交易日')
+  }
+ }
+ const valid=[...stocks.values()].filter(x=>!x.skip&&x.cost>0)
+ for(const x of valid)x.gain=x.value*.9975/x.cost-1
+ const hot=valid.filter(x=>x.gain>=.05-1e-12).sort((a,b)=>b.gain-a.gain||a.c.localeCompare(b.c))
+ const info=!stocks.size?'暂时空仓，模拟买入后开始跟踪。':!valid.length?'持仓报价待补齐，暂停排名。':!hot.length?'暂无持仓达到 5%。':hot.length+' 只达标，按收益率展示前 3 名。'
+ return '<div class="bright"><div class="row"><b>表现亮眼的股票</b><small>'+esc(row?.day||'等待首笔持仓')+'</small></div><p>'+info+(stocks.size>valid.length?' 已排除 '+(stocks.size-valid.length)+' 只缺少有效报价的股票。':'')+'</p>'+
+ hot.slice(0,3).map(x=>'<div class="winner"><div class="row"><b>'+esc(x.name)+' <small>'+esc(x.c.slice(2))+'</small></b><strong>'+(x.gain>=.10-1e-12?'重点关注 · ':'')+'+'+pct(x.gain)+'</strong></div>收盘 '+money(x.price)+' 元 · 估算净浮盈 '+money(x.value*.9975-x.cost)+' 元<p>'+x.lines.join('<br>')+'</p></div>').join('')+
+ '<small>持仓估算净收益率 ≥5% 上榜，≥10% 重点标记。按收盘价估算，扣双边费用。E1–E3 同股按投入合并，E4 跟随仓不重复计。仅供复盘。</small></div>'
+}
 fetch('./paper-e.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(({days,log})=>{
  const last=log.at(-1),next=days[log.length],cn=new Date(Date.now()+28800000).toISOString(),late=next&&cn>next+'T18:00'
  const start=titles.map(()=>({cash:100000,nav:100000,change:0,dd:0,book:{},events:[]}))
  const status=!next?'已结束 · 期末估值':late?'等待 '+next+' 完整行情或同步，请检查更新':!last?'等待首个交易日 '+next:'下一记账日 '+next
  const cards=a=>a.map((x,i)=>`<article><div>${titles[i]}</div><strong>¥${money(x.nav)}</strong>累计 ${pct(x.nav/1e5-1)}<p>当日 ${money(x.change)} 元<br>最大回撤 ${pct(x.dd)}<br>仓位 ${pct(1-x.cash/x.nav)}</p></article>`).join('')
  out.innerHTML=`<p>${last?'已记账至 '+esc(last.day)+' · ':''}${esc(status)} · ${log.length}/${days.length} 个交易日</p>
+ ${bright(last,log.length-1)}
  <div class="grid">${cards(last?.accounts||start)}</div>
  <p>每户初始 10 万元 · 月末锁定，次日开盘模拟 · 首次计划 1 月 29 日锁定</p>
  <details><summary>查看锁定名单、持仓与逐日复盘</summary>
@@ -173,7 +193,7 @@ fetch('./paper-e.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();retur
   const i=Number(sel.value),r=log[i]
   if(!r){review.textContent='四户均为空仓。首次记账后可按日期查看，不补填过去的交易。';return}
   const lock=log.slice(0,i+1).reverse().find(z=>days[days.indexOf(z.day)+1]?.slice(0,7)!==z.day.slice(0,7)&&z.day!==days.at(-1))
-  review.innerHTML='<p>'+esc(r.status)+' · 北京时间 '+esc(r.stamp.slice(0,16).replace('T',' '))+'</p>'+
+  review.innerHTML=bright(r,i)+'<p>'+esc(r.status)+' · 北京时间 '+esc(r.stamp.slice(0,16).replace('T',' '))+'</p>'+
   (lock?'<h4>最近调仓日 '+esc(lock.day)+'</h4>'+esc(lock.status)+
   (lock.picks.map(x=>'<p>'+esc(x.name+' '+x.code)+' · '+money(x.close/100)+' 元 · 约 '+x.cap.toFixed(1)+' 亿 · '+esc(x.reason||(x.cap>100&&x.cap<=300?'E1、E2、E3 候选':'仅 E1 候选'))+(x.quality===0?' · 财务待核':'')+'</p>').join('')||'<p>无锁定候选</p>'):'<p>尚未到首次调仓日</p>')+
   r.accounts.map((a,k)=>'<h4>'+titles[k]+' · 累计 '+pct(a.nav/1e5-1)+'</h4><p>净值 '+money(a.nav)+' · 现金 '+money(a.cash)+' · 当日 '+money(a.change)+' · 最大回撤 '+pct(a.dd)+'</p>'+ 
