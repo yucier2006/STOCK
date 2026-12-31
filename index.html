@@ -729,4 +729,59 @@ fetch('./paper-e.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();retur
 }).catch(()=>out.textContent='暂时无法读取 E 组账本，请稍后刷新。未显示的收益不计作零。')
 })();
 
+</script><script id="s-paper-home">
+;(()=>{
+if(document.getElementById('s-paper'))return
+const anchor=document.querySelector('#e-paper')||document.querySelector('#desk .market')||document.querySelector('body>main')
+if(!anchor)return
+const host=document.createElement('div');host.id='s-paper';anchor.id==='e-paper'?anchor.after(host):anchor.before(host)
+if(!host.closest('#desk')){const route=()=>host.hidden=!!location.hash&&location.hash!=='#home';route();addEventListener('hashchange',route)}
+const el=host.attachShadow({mode:'open'})
+el.innerHTML=`<style>
+:host{display:block;margin:16px auto;max-width:1160px;color:#17354a;font:14px/1.6 system-ui,sans-serif}:host([hidden]){display:none}
+section{border:1px solid #cedbea;border-radius:16px;background:white;padding:clamp(12px,2vw,22px);text-align:left}
+header{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}b{font-size:19px}small,p{font-size:13px;color:#506576;margin:6px 0}
+em{font-style:normal;color:#144c81;background:#eaf3ff;border-radius:9px;padding:4px 10px}
+.warn{background:#fff2e5;color:#853d0d;padding:9px 12px;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0}
+article{background:#f1f6fb;border-radius:12px;padding:13px}strong{font-size:20px;display:block}h4{margin:10px 0 3px}summary{color:#155385;cursor:pointer;font-weight:650;padding:9px 0}
+details{border-top:1px solid #dae6e6}select{font:inherit;background:white;color:#17354a;border-radius:6px;padding:4px}.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px}th,td{padding:6px;text-align:right;border-bottom:1px solid #e1e9ec}td:first-child,th:first-child{text-align:left}th{background:#edf4fa}mark{background:#ffefc8;color:#733b06;padding:3px;border-radius:4px}
+@media(max-width:660px){.grid{grid-template-columns:1fr}strong{font-size:18px}article{padding:10px}}
+</style><section><header><b>短线潜力股追踪中心</b><em>2027 上半年 · 模拟观察</em></header>
+<p class="warn">三组历史扣费后均亏损。名单只用于验证，不代表买入建议。</p><div id="s">正在读取锁定记录…</div><div id="bt"></div></section>`
+const $=id=>el.getElementById(id),esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),money=x=>x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=x=>x==null?'—':(100*x).toFixed(2)+'%',num=x=>x==null?'—':x.toFixed(2)+'%'
+const title=['S1 短线潜伏','S2 强势回调','S3 趋势跟踪'],sub=['接近突破 · 3–5 日','涨停后缩量 · 5–10 日','已突破 · 10–20 日']
+const get=async path=>{const r=await fetch('./'+path,{cache:'no-store'});if(!r.ok)throw Error();return r.json()}
+function table(head,rows){return '<div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+get('short-study.json').then(({stats,annual})=>{
+ $('bt').innerHTML='<details><summary>短线与 E 组历史成绩 · 2015–2026</summary>'+table(['组别','年化','最大回撤','累计收益','平仓','胜率','零费年化'],Object.entries(stats).map(([k,x])=>[k,num(x[0]),num(x[1]),num(x[2]),x[3]??'—',num(x[4]),num(x[5])]))+
+ '<p>2010–2014 首次校准，此后每年用前五年市场宽度达标日的单组最高候选分中位数设门槛，空名单日不参与。信号规则固定，资金跨年连续。历史曾反复研究，仍有选择偏差。</p>'+
+ table(['年份',...Object.keys(annual)],Array.from({length:12},(_,i)=>[2015+i,...Object.values(annual).map(a=>num(a[i]))]))+
+ '<p>主板历史含退市股，Baostock 至 2026-12-25，网站补至 12-30。E 组沿用同期间归档净值，E4 不重复统计交易。以收盘净值计回撤，持仓期末估值。盘中高低为模拟持有期相对成本的估计值，不代表成交收益。手机可横滑。</p></details>'+
+ '<details><summary>怎样选、怎样卖、什么时候暂停？</summary><p>按 S1、S2、S3 顺序，每组每天最多锁一只，组间同日去重。主板近 40 日连续、5–20 元、估计成交额至少 1000 万元，上涨占比低于 36% 暂停。S1 缩量贴近前 20 日高点，S2 近 2–10 日涨停后回调守住启动开盘价且量缩至一半，S3 放量突破且均线向上。</p><p>次日开盘 5–20 元且跳空 −2% 至 +3% 才模拟买入。每户最多 3 只，单笔最多昨净值 20%。单边费 0.25%，允许碎股，不借款。收盘亏约 5% 或跌破锁定支撑，或收盘浮盈曾达 6% 后回落 3%，下一交易日开盘尝试卖出。达到持有下限未盈利则退出，达到上限退出。停牌、接近跌停可顺延。止损无法保证成交价。</p><p>北京时间次日开盘前 09:15 截止，迟到不补选。网站按当前简称识别 ST，缺少除权参考价时采用前收，缺价沿用上次估值。财报、新闻和市值不参与三组打分。实验与比赛分账。</p></details>'
+}).catch(()=>$('bt').textContent='历史比较暂未加载')
+Promise.all([get('paper-s.json'),get('paper-e.json').catch(()=>null)]).then(([s,e])=>{
+ const {days,log}=s,last=log.at(-1),next=days[log.length],cn=new Date(Date.now()+28800000).toISOString()
+ const latest=!next?'已结束':cn>next+'T18:00'?'等待行情同步 '+next:'下次记账 '+next
+ const init=title.map(()=>({nav:100000,dd:0,cash:100000,book:{},events:[]}))
+ $('s').innerHTML='<p>'+esc(latest)+' · '+log.length+'/'+days.length+' 个交易日 · 每户初始 10 万元</p><label>查看锁定日 <select aria-label="短线锁定日">'+(log.map((r,i)=>'<option value="'+i+'">'+esc(r.day)+'</option>').reverse().join('')||'<option>等待首日</option>')+'</select></label><div id="daily"></div>'
+ const sel=el.querySelector('select')
+ function draw(){
+ const i=Number(sel.value),r=log[i],accounts=r?.accounts||init,stock=c=>esc((r?.names[c]||'')+' '+c.slice(2)),ref=e?.log.find(z=>z.day===r?.day)
+ $('daily').innerHTML='<p>'+esc(r?r.status+' · 北京时间 '+r.stamp.slice(0,16).replace('T',' ')+' · 上涨 '+pct(r.breadth[1]/r.breadth[0]):'等待首个交易日，不补填历史交易。')+'</p><div class="grid">'+accounts.map((a,k)=>{
+ const x=r?.picks[k]
+ return '<article>'+title[k]+'<p>'+sub[k]+'</p><strong>¥'+money(a.nav)+'</strong>累计 '+pct(a.nav/1e5-1)+' · 回撤 '+pct(a.dd)+'<p>仓位 '+pct(1-a.cash/a.nav)+' · 平仓 '+(a.closed||0)+' 笔</p>'+(x?'<mark>'+stock(x.code)+'</mark><p>锁定收盘 '+money(x.close/100)+' 元 · 支撑 '+money(x.line/100)+' 元</p>':r?'无新增锁定':'尚未锁定')+'</article>'
+ }).join('')+'</div><details><summary>持仓、盈利保护与模拟成交</summary>'+accounts.map((a,k)=>'<h4>'+title[k]+'</h4>'+
+ (Object.entries(a.book).map(([c,z])=>'<p>'+stock(c)+' · '+esc(z.date)+' 买入 '+money(z.buy/100)+' 元 · 持有 '+(i-z.start+1)+' 日 · 估算净浮盈率 '+pct(z.value*.9975/z.cost-1)+' · 最高 '+pct(z.hi)+' · 最低 '+pct(z.lo)+' · '+esc(z.exit?'待卖出 '+z.exit:z.peak>=1.06?'移动止盈已启动':'跟踪中')+'</p>').join('')||'空仓')+
+ a.events.map(z=>'<p>'+ (typeof z==='string'?esc(z):stock(z.code)+' · '+esc(z.why)+' · 卖出 '+money(z.sell/100)+' 元 · 净收益 '+pct(z.net)+' · 最高 '+pct(z.high)+' · 最低 '+pct(z.low))+'</p>').join('')).join('')+'</details>'+
+ '<details><summary>昨日名单复盘与漏选大涨股</summary><p>按前收计算涨幅，和账户成交盈亏分开记录。</p>'+
+ (r?.review.map(([c,o,p])=>'<p>'+stock(c)+' · 开盘 '+pct(o)+' · 收盘 '+pct(p)+'</p>').join('')||'无前日名单')+
+ '<h4>当日涨幅至少 7%，昨日未选且未持有</h4>'+(r?.missed.map(([c,p,w])=>'<p>'+stock(c)+' · '+pct(p)+' · '+esc(w)+'</p>').join('')||(log[i-1]?.status.startsWith('已锁定')?'没有符合条件的股票':'昨日未开展筛选，跳过统计'))+'</details>'+
+ '<details><summary>七个账户同日收益对比</summary>'+(ref?table(['账户','净值（元）','累计收益','最大回撤'],[...accounts,...ref.accounts].map((a,k)=>[k<3?title[k]:'E'+(k-2),money(a.nav),pct(a.nav/1e5-1),pct(a.dd)])):'等待两组同日记录')+'</details>'
+ }
+ sel.onchange=draw;draw()
+}).catch(()=>$('s').textContent='暂时无法读取短线账本，请稍后刷新。')
+})();
+
 </script></html>
