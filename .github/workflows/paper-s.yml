@@ -25,7 +25,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python3 -m pip install --only-binary=:all: numpy==2.3.5
+      - run: |
+          python3 -m pip install --only-binary=:all: numpy==2.3.5
       - name: Check dates and advance only the independent simulation
         run: |
           if [ -f paper_s.py ] && [ -f short-study.json ]; then python3 -I paper_s.py; fi
@@ -47,7 +48,7 @@ jobs:
           gh auth setup-git
           git push origin HEAD:main || {
             git fetch origin main
-            git rebase FETCH_HEAD
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' rebase FETCH_HEAD
             git push origin HEAD:main
           }
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
