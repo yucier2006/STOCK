@@ -55,7 +55,7 @@ body.hub #desk .row details[open]{display:block}
 const icon=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>';
 const wave=icon('M2 17l6-7 5 4 8-10m-6 0h6v6M3 21h18');
 const glyph=[icon('M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9m-4 0v4h4'),icon('M5 3v18m-3-6h6V9H2v6M13 1v20m-3-9h6V5h-6v7m10-4v14m-2-4h4v-6h-4v6'),icon('M9 4H5v17h14V4h-4M9 2h6v5H9zM8 14l3 3 5-6')];
-const brand='<span class="mark">'+wave+'</span>沪深盘后观察';
+const brand='<span class="mark">'+wave+'</span><span>沪深盘后观察<small style="display:block;font:500 12px/1.5 system-ui,sans-serif;color:#506974;letter-spacing:.02em">Developed by Harry Zheng</small></span>';
 const links=kv=>'<div class="quick">'+kv.map(([t,url])=>'<a href="'+url+'">'+t+'</a>').join('')+'</div>';
 const top='<div class="hlinks"><a href="#kline">K 线分析</a><a href="#guide">新手讲解</a><a href="#ask">问答助手</a></div>';
 const txt=['今日潜力股','妖股启动观察','昨日复盘'],href=['./v96.html#picks','./v95-watch.html','./v96.html#review'];
