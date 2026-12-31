@@ -63,3 +63,28 @@ jobs:
               time.sleep(12)
           else:raise SystemExit('E public deployment verification failed')
           PY
+      - name: Smoke test visible E accounts and daily review on desktop and mobile
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Publish E homepage')
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir -p e-check && cd e-check
+          npm install --no-audit --no-fund --ignore-scripts playwright-core@1.52.0
+          node <<'JS'
+          const {chromium}=require('playwright-core')
+          ;(async()=>{
+            const b=await chromium.launch({channel:'chrome'})
+            try{
+              for(const width of [1280,390]){
+                const p=await b.newPage({viewport:{width,height:850}})
+                await p.goto('https://yucier2006.github.io/STOCK/',{waitUntil:'domcontentloaded'})
+                const panel=p.locator('#e-paper')
+                await panel.locator('article').nth(3).waitFor({timeout:20000})
+                if(await panel.locator('article').count()!==4) throw Error('account count')
+                await panel.locator('summary').first().click()
+                await panel.getByLabel('复盘日期').waitFor()
+                console.log('Verified E accounts and review at width',width,await panel.locator('article strong').allTextContents())
+                await p.close()
+              }
+            }finally{await b.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          JS
