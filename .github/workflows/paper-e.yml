@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['paper_e.py', 'index.html', 'stock-bars-*.json', 'stock-history.txt', 'paper-e-rules.json']
+    paths: ['.github/workflows/paper-e.yml', 'desk96.js', 'paper_e.py', 'index.html', 'stock-bars-*.json', 'stock-history.txt', 'paper-e-rules.json']
   schedule:
     - cron: '24 8,10,13,15,22 * * *'
 permissions:
@@ -31,7 +31,14 @@ jobs:
         run: |
           test -f paper-e.json || exit 0
           git add -- paper-e.json
-          git diff --cached --quiet && exit 0
+          if git diff --cached --quiet; then
+            if [ "${{ github.event_name }}" = push ] && [ "${{ github.sha }}" = "$(git rev-parse HEAD)" ]; then
+              case "$(git log -1 --format=%s)" in
+                'Publish E homepage'*) gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent ;;
+              esac
+            fi
+            exit 0
+          fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record E paper experiment'
           gh auth setup-git
           git push origin HEAD:main
