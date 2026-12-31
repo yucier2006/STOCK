@@ -132,3 +132,54 @@ let map={'95P':'V9.5 严选 P','95Y':'V9.5 预警 Y','96':'V9.6 实验精选'};
 $('stats').innerHTML='<p>'+s.start+' 至 '+s.last+' · 14 个年度窗口</p><p class="warn">过滤减少了破位样本，但没有提高震仓组交易胜率。提前发现不代表能够买入。</p>'+table(['独立组别','信号','平仓','胜率','净收益','最大回撤','平均仓位','次日四板','可入场四板','提前1–5日'],Object.entries(s.models).map(([k,x])=>[map[k]||k,x.signals,x.closed,pct(x.win),pct(x.total),pct(x.dd),pct(x.exp),x.hits4,x.entered4,x.lead5]))+'<p class="sub">四板按连续四个涨停的首日计，提前 1–5 日按事件去重。手机可横滑表格。</p>'+table(['震仓样本','可判断','五日破位','五日修复'],['震仓未过滤',names[2],'震仓被排除'].map(k=>[k,s.models[k].mature,pct(s.models[k].broken),pct(s.models[k].repair)]));jump()
 }).catch(()=>$('stats').textContent='回测表加载失败')
 })();
+
+;(()=>{
+if(document.getElementById('e-paper'))return
+const anchor=document.querySelector('#harry97')||document.querySelector('#desk .market')||document.querySelector('body>main')
+if(!anchor)return
+const host=document.createElement('div');host.id='e-paper';anchor.before(host)
+if(!host.closest('#desk')){const route=()=>host.hidden=!!location.hash&&location.hash!=='#home';route();addEventListener('hashchange',route)}
+const el=host.attachShadow({mode:'open'})
+el.innerHTML=`<style>
+:host{display:block;max-width:1160px;margin:16px auto;color:#153847;font:14px/1.6 system-ui,sans-serif}:host([hidden]){display:none}
+section{background:white;border:1px solid #ccdeda;border-radius:17px;padding:clamp(12px,2vw,23px);text-align:left}
+header,.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+b{font-size:19px}small,p{color:#506974;font-size:13px;margin:5px 0}em{font-style:normal;background:#dff5ec;color:#12614a;padding:3px 10px;border-radius:9px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+article{padding:11px;background:#f2f7f8;border-radius:11px;font-variant-numeric:tabular-nums}
+strong{display:block;font-size:21px}summary{color:#006863;cursor:pointer;font-weight:650;padding:6px 0}details{border-top:1px solid #dae6e6;padding-top:4px}
+select{padding:6px;border-radius:6px;background:white;color:#173e45}h4{margin:12px 0 2px}a{color:#006863}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}article{padding:8px}strong{font-size:18px}}
+</style><section><header><b>E组模拟实验中心</b><em>2027 上半年 · 仅模拟</em></header><div id="content">正在核对模拟账本…</div></section>`
+const out=el.querySelector('#content'),esc=x=>String(x).replace(/[&<>"']/g,s=>'&#'+s.charCodeAt(0)+';'),money=x=>x.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=x=>(x*100).toFixed(2)+'%'
+const titles=['E1 波动率＋相关性','E2 中盘组','E3 中盘增配','E4 组合组']
+fetch('./paper-e.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(({days,log})=>{
+ const last=log.at(-1),next=days[log.length],cn=new Date(Date.now()+28800000).toISOString(),late=next&&cn>next+'T18:00'
+ const start=titles.map(()=>({cash:100000,nav:100000,change:0,dd:0,book:{},events:[]}))
+ const status=!next?'已结束 · 期末估值':late?'等待 '+next+' 完整行情或同步，请检查更新':!last?'等待首个交易日 '+next:'下一记账日 '+next
+ const cards=a=>a.map((x,i)=>`<article><div>${titles[i]}</div><strong>¥${money(x.nav)}</strong>累计 ${pct(x.nav/1e5-1)}<p>当日 ${money(x.change)} 元<br>最大回撤 ${pct(x.dd)}<br>仓位 ${pct(1-x.cash/x.nav)}</p></article>`).join('')
+ out.innerHTML=`<p>${last?'已记账至 '+esc(last.day)+' · ':''}${esc(status)} · ${log.length}/${days.length} 个交易日</p>
+ <div class="grid">${cards(last?.accounts||start)}</div>
+ <p>每户初始 10 万元 · 月末锁定，次日开盘模拟 · 首次计划 1 月 29 日锁定</p>
+ <details><summary>查看锁定名单、持仓与逐日复盘</summary>
+ <div class="row">复盘日期 <select aria-label="复盘日期">${log.length?log.map((r,i)=>'<option value="'+i+'">'+esc(r.day)+'</option>').reverse().join(''):'<option>尚未开始</option>'}</select></div><div id="review"></div></details>
+ <details><summary>四个账户怎么比？数据有哪些限制？</summary>
+ <p>E1 按波动率分配，相关性达到 0.65 时新仓减半，最多 9 只。E2 再限定估算总市值大于 100 亿且不超过 300 亿元。E3 在同一中盘范围内最多 3 只，建仓预算 60%，每只最多占买前净值 20%，保留相关性折扣。E4 初始用 7.5 万跟随 E1，2.5 万跟随 E2，分账持有，不再平衡。</p>
+ <p>主板按低波动、低换手排序，趋势缩量符合后取前 3 名，再过滤财务和高风险。月末收盘锁定，最迟次个交易日北京时间 09:15，错过不补选。次日开盘须在 5–20 元且跳空在 −2% 至 +3%。持有 60 个交易日后尝试开盘退出。买卖各扣 0.25%，允许零碎份额，不借钱。期末按收盘估值。</p>
+ <p>采用网站日线、当前名称过滤 ST，成交额按收盘价估算。股本和财务筛查参考 2024 年报，财务未知保留。换手按 2026 年 12 月 25 日估算流通股本计算。股本变化、停牌、缺价、除权分红及实际成交限制可能造成偏差。沪深300缺失时用主板等权近似。六个月结果不能证明年化达标。</p>
+ <a href="./paper-e.json">查看原始账本</a></details>`
+ const sel=el.querySelector('select'),review=el.querySelector('#review')
+ function draw(){
+  const i=Number(sel.value),r=log[i]
+  if(!r){review.textContent='四户均为空仓。首次记账后可按日期查看，不补填过去的交易。';return}
+  const lock=log.slice(0,i+1).reverse().find(z=>days[days.indexOf(z.day)+1]?.slice(0,7)!==z.day.slice(0,7)&&z.day!==days.at(-1))
+  review.innerHTML='<p>'+esc(r.status)+' · 北京时间 '+esc(r.stamp.slice(0,16).replace('T',' '))+'</p>'+
+  (lock?'<h4>最近调仓日 '+esc(lock.day)+'</h4>'+esc(lock.status)+
+  (lock.picks.map(x=>'<p>'+esc(x.name+' '+x.code)+' · '+money(x.close/100)+' 元 · 约 '+x.cap.toFixed(1)+' 亿 · '+esc(x.reason||(x.cap>100&&x.cap<=300?'E1、E2、E3 候选':'仅 E1 候选'))+(x.quality===0?' · 财务待核':'')+'</p>').join('')||'<p>无锁定候选</p>'):'<p>尚未到首次调仓日</p>')+
+  r.accounts.map((a,k)=>'<h4>'+titles[k]+' · 累计 '+pct(a.nav/1e5-1)+'</h4><p>净值 '+money(a.nav)+' · 现金 '+money(a.cash)+' · 当日 '+money(a.change)+' · 最大回撤 '+pct(a.dd)+'</p>'+ 
+  (a.events.map(x=>'<div>'+esc(x)+'</div>').join('')||'当日无交易')+
+  (Object.entries(a.book).map(([c,z])=>'<p>'+esc(c+' '+z.name)+' · 持有 '+(i-z.start+1)+' 日 · 成本 '+money(z.cost)+' · 市值 '+money(z.units*z.price/100)+'</p>').join('')||'<p>空仓</p>')).join('')
+ }
+ sel.onchange=draw;draw()
+}).catch(()=>out.textContent='暂时无法读取 E 组账本，请稍后刷新。未显示的收益不计作零。')
+})();
