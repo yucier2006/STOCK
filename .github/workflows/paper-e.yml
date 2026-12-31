@@ -43,3 +43,23 @@ jobs:
           gh auth setup-git
           git push origin HEAD:main
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+      - name: Verify public E home and matching paper ledger
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'Publish E homepage')
+        run: |
+          python3 -I - <<'PY'
+          import urllib.request as u, json, time, pathlib
+          def read(name):
+              with u.urlopen('https://yucier2006.github.io/STOCK/'+name, timeout=12) as f:
+                  return f.read().decode()
+          for attempt in range(6):
+              try:
+                  home=read('')
+                  js=read('desk96.js')
+                  z=json.loads(read('paper-e.json'))
+                  ok='E组模拟实验中心' in home or ('desk96.js' in home and 'E组模拟实验中心' in js)
+                  print('E homepage',ok,'inline', 'e-paper-home' in home, 'script', 'e-paper' in js, 'calendar',len(z['days']),'sessions',len(z['log']),flush=True)
+                  if ok and z==json.loads(pathlib.Path('paper-e.json').read_text()):break
+              except Exception as e:print(type(e).__name__,flush=True)
+              time.sleep(12)
+          else:raise SystemExit('E public deployment verification failed')
+          PY
