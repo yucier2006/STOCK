@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "casts": [
+    {
+      "kind": "requested",
+      "date": "2027-01-01",
+      "time": "2027-01-01T18:54:25-05:00",
+      "beijing": "2027-01-02T07:54:25+08:00",
+      "question": "2027 年 1 月 4 日沪深 300 指数收盘相较 2026 年 12 月 31 日是涨还是跌？",
+      "method": "主动提问，电脑模拟三枚硬币六次",
+      "lines": [
+        7,
+        7,
+        7,
+        8,
+        8,
+        8
+      ],
+      "base": "地天泰",
+      "changed": "地天泰",
+      "target": "2027-01-04",
+      "direction": "涨",
+      "reference": 3985.8,
+      "referenceDate": "2026-12-31",
+      "referenceSource": "https://cn.investing.com/indices/csi300-historical-data"
+    }
+  ],
+  "results": []
+}
