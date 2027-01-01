@@ -1,7 +1,55 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>易经与行业研究 · 沪深盘后观察</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:0 4% 60px;background:#f6f5ee;color:#183e39;font:16px/1.7 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}nav,header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}nav{padding:21px 0;font-size:14px}a{color:inherit}header,section{border-radius:18px;padding:clamp(16px,3vw,32px)}header{background:#103f39;color:#fffdf2}header small{color:#efca88;letter-spacing:2px}h1,h2,p{margin:0 0 10px}h1{font:600 clamp(26px,5vw,44px)/1.4 Georgia,serif;margin:12px 0}h2{font-size:21px}header p{max-width:660px;color:#dfede6}i{width:clamp(52px,11vw,115px);flex-shrink:0}i b{display:block;background:#ebc489;margin:9% 0;padding:4%}i b:last-child{background:linear-gradient(90deg,#ebc489 42%,transparent 42% 58%,#ebc489 58%)}section{background:white;border:1px solid #e3e6dc;margin-top:18px}small,summary,footer{color:#516863;font-size:14px}summary,label{cursor:pointer}summary{padding:10px 0;font-weight:bold}strong{color:#99491b}.bar{display:grid;grid-template-columns:46px 1fr 79px;align-items:center;font-size:14px;gap:9px}.bar span{text-align:right}.track{background:linear-gradient(90deg,#f5f5f0 49.85%,#a5b6ae 49.85% 50.15%,#f5f5f0 50.15%);height:16px}.track div{height:100%;background:#197668}.track .neg{background:#bd713f}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;border-bottom:1px solid #eaece5;padding:9px 8px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}th{font-size:13px;color:#526960}tr.focus td{background:#edf5ef;font-weight:bold}input{position:absolute;opacity:0;width:1px}label{display:inline-block;padding:5px 13px;border-radius:18px;background:#edf1eb;margin:3px;font-size:14px}input:focus-visible+label{outline:2px solid #ab773a}input:checked+label{background:#10534a;color:white}article{display:none;margin-top:14px}footer{margin-top:18px} @media(max-width:560px){body{font-size:15px}nav{font-size:12px}h2{font-size:18px}td,th{padding:8px 6px}}
-</style><nav><a href="./">← 沪深盘后观察</a><span><a href="#income">第二期</a>　<a href="#first">第一期 · 天风姤 ↓</a></span></nav><style>
+</style><nav><a href="./">← 沪深盘后观察</a><span><a href="#daily">每日一卦</a>　<a href="#income">第二期</a>　<a href="#first">第一期 · 天风姤 ↓</a></span></nav><style>
+#asked{margin:0 0 22px;border-top:4px solid #b2813c;scroll-margin:12px}
+#asked .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+#asked .side{background:#edf5ef;padding:16px;border-radius:12px}
+#asked .side:first-child{background:#faf1de}
+#asked .side span{display:block;font-size:21px;font-weight:650;margin:6px 0}
+#asked .side small{display:block}#asked .row{flex-wrap:wrap}
+#asked .tai{display:grid;grid-template-columns:68px 1fr;gap:18px;align-items:center;margin:15px 0}
+#asked .tai div:first-child{height:66px;background:repeating-linear-gradient(to bottom,#184d46 0 7px,transparent 7px 11px);position:relative}
+#asked .tai div:first-child:after{content:'';position:absolute;left:42%;width:16%;height:33px;background:white}
+#asked a{font-size:14px}#asked output{display:block;font-weight:600}#asked p{margin:6px 0}
+@media(max-width:510px){#asked .pair{grid-template-columns:1fr}#asked .side{padding:12px}}
+</style>
+<section id="asked">
+<div class="row"><h2>主动问卦 · 首个交易日</h2><a href="#daily">查看每日一卦 ↓</a></div>
+<small>2027 年 1 月 4 日　/　沪深 300（000300）</small>
+<div class="tai"><div role="img" aria-label="地天泰，上坤下乾"></div><div><b>第十一卦　地天泰 · 无动爻</b><br>「小往大来，吉亨。」<br><small>自下而上　7 · 7 · 7 · 8 · 8 · 8</small></div></div>
+<p>主动提问后模拟投币。三阴三阳，按实验约定取初爻，初九为阳，记为看涨。</p>
+<div class="pair">
+<div class="side">主动问卦<span>地天泰 · 涨</span><small id="askState">事前已记录 · 待核</small></div>
+<div class="side">每日自动卦<span id="autoCast">等待独立起卦</span><small id="autoState">仅对照同一交易日的正式预测</small></div>
+</div>
+<output id="askResult" aria-live="polite">12 月 31 日前收 3,985.80 点 · 待核对 1 月 4 日收盘</output>
+<small id="askMessage"></small>
+<details><summary>起卦时间、核对方法和原始记录</summary>
+<p>多伦多 2027 年 1 月 1 日 18:54:25，北京 1 月 2 日 07:54:25。此次主动问卦与元旦试卦分别留档，不计入每日自动卦的 100 日成绩。</p>
+<p>以沪深 300 指数 1 月 4 日收盘对比 12 月 31 日收盘，高于为涨，低于为跌，平盘单列。两组分别核对；自动卦缺失时不补猜。一次对照无法验证预测能力。</p>
+<a href="./yijing-asked.json">主动问卦记录</a>　<a href="https://github.com/yucier2006/STOCK/commits/main/yijing-asked.json">提交历史</a>　<a href="https://cn.investing.com/indices/csi300-historical-data">指数历史行情</a>
+</details></section>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),day='2027-01-04';
+const read=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error();return r.json()};
+Promise.allSettled([read('./yijing-asked.json'),read('./yijing-daily.json')]).then(([a,b])=>{
+const auto=b.value?.casts?.find(c=>c.target===day&&c.kind==='forecast');
+if(auto){el('autoCast').textContent=auto.base+' · '+auto.direction;el('autoState').textContent='事前已记录 · 待核'}
+if(!b.value)el('autoCast').textContent='自动记录暂未读到';
+if(!a.value){el('askMessage').textContent='主动记录暂未读到，请刷新。';return}
+const r=a.value.results.find(x=>x.target===day);
+if(!r)return;
+const z=b.value?.results?.find(x=>x.target===day);
+if(r.prev!==3985.8||!Number.isFinite(r.close)||r.close<=0||(z&&(z.prev!==r.prev||z.close!==r.close))){el('askMessage').textContent='行情有差异，待复核。';return}
+const dir=r.close===r.prev?'平':r.close>r.prev?'涨':'跌',judge=d=>dir==='平'?'平盘 · 不计分':d===dir?'命中':'未中';
+el('askResult').textContent='沪深 300　'+r.prev.toFixed(2)+' → '+r.close.toFixed(2)+' 点　'+dir+' '+Math.abs((r.close/r.prev-1)*100).toFixed(2)+'%';
+el('askState').textContent=judge('涨');
+if(auto)el('autoState').textContent=judge(auto.direction);else if(b.value)el('autoCast').textContent='无事前预测';
+})
+})();
+</script><style>
 nav{flex-wrap:wrap}#daily{margin:0 0 22px;scroll-margin:12px}#daily select{padding:7px;border:1px solid #ccd8d4;background:white;border-radius:9px;font:inherit;color:inherit;max-width:100%}#daily .row{flex-wrap:wrap}#daily h2{margin:0}#daily .cast{margin:16px 0;border-radius:14px;background:#123f39;color:#fff8eb;padding:20px;display:flex;justify-content:space-evenly;align-items:center;text-align:center}#daily .cast b{display:block;background:#f2d599;width:76px;height:7px;margin:7px auto}#daily .cast b.yin{background:linear-gradient(90deg,#f2d599 43%,transparent 43% 57%,#f2d599 57%)}#daily .cast b.move{outline:1px dashed #fff;outline-offset:2px}#daily .cast small{color:#dedfcd}#daily .verdict{padding:10px 14px;background:#f5f1df;border-radius:9px;margin-top:12px}#daily .score{font-weight:600;margin:13px 0}#daily summary{padding:7px 0}#daily .cast div{min-width:80px}
 </style>
 <section id="daily">
