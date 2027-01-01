@@ -59,7 +59,7 @@ const wave=icon('M2 17l6-7 5 4 8-10m-6 0h6v6M3 21h18');
 const glyph=[icon('M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9m-4 0v4h4'),icon('M5 3v18m-3-6h6V9H2v6M13 1v20m-3-9h6V5h-6v7m10-4v14m-2-4h4v-6h-4v6'),icon('M9 4H5v17h14V4h-4M9 2h6v5H9zM8 14l3 3 5-6')];
 const brand='<span class="mark">'+wave+'</span><span>沪深盘后观察<small class="hz-credit" lang="en">Developed by <span>Harry Zheng</span></small></span>';
 const links=kv=>'<div class="quick">'+kv.map(([t,url])=>'<a href="'+url+'">'+t+'</a>').join('')+'</div>';
-const top='<div class="hlinks"><a href="#kline">K 线分析</a><a href="#guide">新手讲解</a><a href="#ask">问答助手</a></div>';
+const top='<div class="hlinks"><a href="/stock-daily/pk.html">比赛中心</a><a href="#kline">K 线分析</a><a href="#guide">新手讲解</a><a href="#ask">问答助手</a></div>';
 const txt=['今日潜力股','妖股启动观察','昨日复盘'],href=['./v96.html#picks','./v95-watch.html','./v96.html#review'];
 function tile(i,subtitle,stamp){return '<a class="tile" href="'+href[i]+'"><span class="hbar"><span class="ico">'+glyph[i]+'</span>'+(i===0?'<span class="tag">V9.6 实验模型</span>':'')+'</span><strong>'+txt[i]+'</strong><span class="desc" id="desc'+i+'">'+safe(subtitle)+'</span><span class="foot"><span id="stamp'+i+'">'+safe(stamp)+'</span><span>查看 →</span></span></a>'}
 const row=(i,t,info,body)=>'<div class="row"><div class="title"><span class="num">0'+i+'</span>'+t+'</div><div class="sub">'+safe(info)+'</div>'+body+'</div>';
@@ -75,7 +75,7 @@ desk.innerHTML='<div class="line"><div class="brand">'+brand+'</div>'+top+'</div
 row(4,'热点板块与政策新闻','新闻检查时间　'+(N91.at||'待更新'),links([['板块与市场','#brief92'],['重要新闻','#news91'],['政策风向','#pol91'],['个股公告','#stocks91']]))+
 row(5,'风险预警','风险观察截至 '+(F94.latest||'待核')+'，查看形态风险和落选原因。',links([['风险预警','#v94'],['形态与止损','#v95'],['筛除原因','./v96.html#daily']]))+
 row(6,'模拟账户与模型排名','比较胜率、收益和回撤。不同检验期分开看。',links([['模型成绩单','#score92'],['模拟账户','#history'],['同条件对比','./v96.html#study'],['新闻实验','#sim91']]))+
-row(7,'历史版本与研发中心','保留历代模型、历史回测及原始观察名单。',links([['旧版对照','#legacy'],['AI 学习中心','#v90'],['历史检验','./v96.html#study']])+'<details><summary>展开全部版本与工具</summary>'+links(all.concat([['四型观察','./v95-watch.html'],['V9.6 实验模型','./v96.html']]))+'</details>')+
+row(7,'历史版本与研发中心','保留历代模型、历史回测及原始观察名单。',links([['股票报告合集（含每日5只）','/stock-daily/hub.html'],['旧版对照','#legacy'],['AI 学习中心','#v90'],['历史检验','./v96.html#study']])+'<details><summary>展开全部版本与工具</summary>'+links(all.concat([['四型观察','./v95-watch.html'],['V9.6 实验模型','./v96.html']]))+'</details>')+
 '</div><p class="fine">仅作模拟研究。V9.6 历史检验亏损，观察名单不代表买入建议。各模块以页面标注日期为准。</p>';
 rail.innerHTML='<div class="line"><a class="brand" href="#home">← 返回首页</a>'+top+'</div>';
 document.head.append(css);root.before(desk,rail);
