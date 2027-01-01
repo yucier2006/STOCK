@@ -377,9 +377,24 @@ def today(data,page,names,now):
     cut['仅观察或未进前三']=len(watch)-len(picks)
     return dict(date=day,asof=now.isoformat(timespec='seconds'),width=pct(width[i]),valid=valid,candidates=len(ranked),verified=verified,
                 pending=missing,picks=picks,alerts=alerts,excluded=reject,counts=dict(cut))
+# SSE 2025/45 and 2026/4229. Weekends stay closed even on make-up workdays.
+_HOLIDAYS = {
+    2026: ((1,1,3),(2,15,23),(4,4,6),(5,1,5),(6,19,21),(9,25,27),(10,1,7)),
+    2027: ((1,1,3),(2,5,13),(4,3,5),(5,1,5),(6,9,9),(9,15,15),(10,1,7)),
+}
+def _session(day):
+    return day.weekday()<5 and not any(m==day.month and a<=day.day<=b
+        for m,a,b in _HOLIDAYS[day.year])
+
 def window(d,now):
     day=dt.date.fromisoformat(d)
-    return dt.datetime.combine(day,dt.time(15,15),CN)<=now<dt.datetime.combine(day+dt.timedelta(days=1),dt.time(9,15),CN)
+    if day.year not in _HOLIDAYS or not _session(day):return False
+    nxt=day+dt.timedelta(days=1)
+    while nxt.year in _HOLIDAYS and not _session(nxt):
+        nxt+=dt.timedelta(days=1)
+    if nxt.year not in _HOLIDAYS:
+        raise ValueError(f'请先核对并补充 {nxt.year} 年沪深休市安排')
+    return dt.datetime.combine(day,dt.time(15,15),CN)<=now<dt.datetime.combine(nxt,dt.time(9,15),CN)
 def daily(data,page,names,now,ledger):
     dates,tapes,*_=data
     d=dates[-1];locks=ledger.setdefault('locks',{})
@@ -387,7 +402,11 @@ def daily(data,page,names,now,ledger):
         a=today(data,page,names,now)
         if a['pending'] and not a['picks'] and now<dt.datetime.combine(dt.date.fromisoformat(d),dt.time(22,30),CN):
             ledger['wait']=d
-        else:locks[d]=a;ledger.pop('wait',None)
+        else:
+            locked=dt.datetime.now(CN)
+            if not window(d,locked):raise ValueError('late lock')
+            a['asof']=locked.isoformat(timespec='seconds')
+            locks[d]=a;ledger.pop('wait',None)
     if d not in locks and not window(d,now):ledger['wait']=d
     ledger['through']=d
     ledger['reviews']={k:review(data,v) for k,v in locks.items() if k<d}
@@ -417,6 +436,10 @@ def check():
     assert admissible(r,a) and not admissible((1040,)+r[1:],a)
     assert not good(r[:8]+(1,1)) and not codeof('sh.688888') and codeof('sz.001311')=='sz001311'
     assert not window('2026-12-30',dt.datetime(2026,12,31,9,15,tzinfo=CN))
+    for d,nxt in [('2026-12-31','2027-01-04'),('2027-01-08','2027-01-11'),('2027-02-04','2027-02-15'),('2027-09-30','2027-10-08')]:
+        end=dt.datetime.fromisoformat(nxt+'T09:15:00+08:00')
+        assert window(d,end-dt.timedelta(seconds=1)) and not window(d,end)
+    assert not window('2027-01-01',dt.datetime(2027,1,1,16,tzinfo=CN))
     ds=['2026-01-0'+str(i) for i in range(1,8)]
     t=Tape({d:r[:4]+((1030 if i>1 else 1000),)+r[5:] for i,d in enumerate(ds)})
     t.align(ds,{d:i for i,d in enumerate(ds)})
