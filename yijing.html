@@ -1,7 +1,51 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>易经与行业研究 · 沪深盘后观察</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:0 4% 60px;background:#f6f5ee;color:#183e39;font:16px/1.7 system-ui,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}nav,header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}nav{padding:21px 0;font-size:14px}a{color:inherit}header,section{border-radius:18px;padding:clamp(16px,3vw,32px)}header{background:#103f39;color:#fffdf2}header small{color:#efca88;letter-spacing:2px}h1,h2,p{margin:0 0 10px}h1{font:600 clamp(26px,5vw,44px)/1.4 Georgia,serif;margin:12px 0}h2{font-size:21px}header p{max-width:660px;color:#dfede6}i{width:clamp(52px,11vw,115px);flex-shrink:0}i b{display:block;background:#ebc489;margin:9% 0;padding:4%}i b:last-child{background:linear-gradient(90deg,#ebc489 42%,transparent 42% 58%,#ebc489 58%)}section{background:white;border:1px solid #e3e6dc;margin-top:18px}small,summary,footer{color:#516863;font-size:14px}summary,label{cursor:pointer}summary{padding:10px 0;font-weight:bold}strong{color:#99491b}.bar{display:grid;grid-template-columns:46px 1fr 79px;align-items:center;font-size:14px;gap:9px}.bar span{text-align:right}.track{background:linear-gradient(90deg,#f5f5f0 49.85%,#a5b6ae 49.85% 50.15%,#f5f5f0 50.15%);height:16px}.track div{height:100%;background:#197668}.track .neg{background:#bd713f}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{text-align:right;border-bottom:1px solid #eaece5;padding:9px 8px}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white}th{font-size:13px;color:#526960}tr.focus td{background:#edf5ef;font-weight:bold}input{position:absolute;opacity:0;width:1px}label{display:inline-block;padding:5px 13px;border-radius:18px;background:#edf1eb;margin:3px;font-size:14px}input:focus-visible+label{outline:2px solid #ab773a}input:checked+label{background:#10534a;color:white}article{display:none;margin-top:14px}footer{margin-top:18px} @media(max-width:560px){body{font-size:15px}nav{font-size:12px}h2{font-size:18px}td,th{padding:8px 6px}}
-</style><nav><a href="./">← 沪深盘后观察</a><span><a href="#first">第一期 · 天风姤 ↓</a></span></nav>
+</style><nav><a href="./">← 沪深盘后观察</a><span><a href="#income">第二期</a>　<a href="#first">第一期 · 天风姤 ↓</a></span></nav><style>
+nav{flex-wrap:wrap}#daily{margin:0 0 22px;scroll-margin:12px}#daily select{padding:7px;border:1px solid #ccd8d4;background:white;border-radius:9px;font:inherit;color:inherit;max-width:100%}#daily .row{flex-wrap:wrap}#daily h2{margin:0}#daily .cast{margin:16px 0;border-radius:14px;background:#123f39;color:#fff8eb;padding:20px;display:flex;justify-content:space-evenly;align-items:center;text-align:center}#daily .cast b{display:block;background:#f2d599;width:76px;height:7px;margin:7px auto}#daily .cast b.yin{background:linear-gradient(90deg,#f2d599 43%,transparent 43% 57%,#f2d599 57%)}#daily .cast b.move{outline:1px dashed #fff;outline-offset:2px}#daily .cast small{color:#dedfcd}#daily .verdict{padding:10px 14px;background:#f5f1df;border-radius:9px;margin-top:12px}#daily .score{font-weight:600;margin:13px 0}#daily summary{padding:7px 0}#daily .cast div{min-width:80px}
+</style>
+<section id="daily">
+<div class="row"><h2>每日一卦</h2><select aria-label="按多伦多起卦日期查看"></select></div>
+<small>多伦多日期 · 沪深 300 指数方向实验</small>
+<div id="caseDay">2027-01-01　试卦 · 乾为天 → 泽火革 · 不计分</div>
+<div class="score"></div>
+<small id="dailyStatus" role="status"></small>
+<details><summary>查看事前规则与记录</summary>
+<p>2027 年 1 月 1 日为试卦。1 月 2 日起每天模拟投三枚硬币六次，自下而上记录。6、9 为动爻，图中以虚线标出。变卦阳爻多记涨，阴爻多记跌，各三爻时按变卦初爻，阳涨阴跌。</p>
+<p>同一交易日只保留首个事前判断，北京时间当日 9:15 前锁定。其他卦只研读。按沪深 300 收盘与前收比较，平盘单列，命中率只统计已核涨跌。首轮 100 个交易日。卦象与涨跌的对应是自定假设，未证实有预测力，不参与选股。</p>
+<a href="./yijing-daily.json">每日原始记录</a>　<a href="https://github.com/yucier2006/STOCK/commits/main/yijing-daily.json">提交历史</a></details></section>
+<script>
+(()=>{
+const root=document.getElementById('daily'),sel=root.querySelector('select'),card=root.querySelector('#caseDay'),status=root.querySelector('#dailyStatus');
+const demo={"version":1,"casts":[{"date":"2027-01-01","time":null,"kind":"demo","lines":[7,9,7,7,7,9],"base":"乾为天","changed":"泽火革","note":"乾卦九二说「见龙在田，利见大人」，上九说「亢龙有悔」。一爻讲初露头角，一爻提醒盛极时的风险。变卦为革，今天的研读主题是何时进取、何时调整。","target":null,"direction":null}],"results":[]};
+function paint(data){
+const days=data.casts.slice().reverse(),results=new Map(data.results.map(r=>[r.target,r]));
+const formal=days.filter(c=>c.kind==='forecast'),checked=formal.filter(c=>results.has(c.target));
+const sign=r=>r.close===r.prev?'平':r.close>r.prev?'涨':'跌';
+const flat=checked.filter(c=>sign(results.get(c.target))==='平').length,hits=checked.filter(c=>sign(results.get(c.target))===c.direction).length,n=checked.length-flat;
+root.querySelector('.score').textContent='已核 '+checked.length+' / 100　命中 '+hits+'　未中 '+(n-hits)+'　平盘 '+flat+'　待核 '+(formal.length-checked.length)+'　命中率 '+(n?(100*hits/n).toFixed(1)+'%':'—');
+sel.replaceChildren(...days.map((c,j)=>new Option(c.date+' · '+({demo:'试卦',study:'研读',forecast:'预测'}[c.kind]),j)));
+function draw(){
+const c=days[+sel.value],moves=[],fig=document.createElement('div');fig.className='cast';card.replaceChildren(fig);
+const add=(parent,tag,t)=>{const el=document.createElement(tag);el.textContent=t;parent.append(el);return el};
+c.lines.forEach((x,i)=>{if(x===6||x===9){const a=x===9?'九':'六';moves.push(i===0?'初'+a:i===5?'上'+a:a+'一二三四五六'[i])}});
+for(const flip of [false,true]){
+if(flip)add(fig,'span','→');
+const z=add(fig,'div','');add(z,'small',flip?'变卦':'本卦');
+for(const x of c.lines.slice().reverse()){const moving=x===6||x===9;add(z,'b','').className=((flip&&moving?15-x:x)%2?'':'yin')+(!flip&&moving?' move':'')}
+add(z,'div',flip?c.changed:c.base)}
+add(card,'p','动爻　'+(moves.join('、')||'无')+'　｜　自下而上　'+c.lines.join(' · '));
+add(card,'p',c.note);
+if(c.time)add(card,'small','起卦时间　'+c.time);
+let verdict=c.kind==='demo'?'试卦 · 规则确定前起卦，未作涨跌预测，永久不计分。':'仅研读 · 不计分';
+if(c.kind==='forecast'){const r=results.get(c.target);verdict=c.target+'　预判'+c.direction+'　'+(!r?'待核对':('前收 '+r.prev+' → 收盘 '+r.close+'　'+(sign(r)==='平'?'平盘':sign(r)===c.direction?'命中':'未中')))}
+add(card,'div',verdict).className='verdict';
+}
+sel.onchange=draw;sel.value='0';draw()
+}
+paint(demo);fetch('./yijing-daily.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(paint).catch(()=>{paint(demo);status.textContent='暂未读到最新记录，仅展示试卦。'})
+})();
+</script>
 <style>
 #income{scroll-margin:12px}#income h2{margin-top:15px}#income strong{color:#91411e}#income p{max-width:52em}#income select{padding:9px;border:1px solid #a5b6ae;background:white;color:#103f39;font:inherit;max-width:100%;border-radius:8px;margin:4px 6px 4px 0}#income .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:9px;margin:15px 0}#income .grid div{background:#edf5ef;padding:14px;border-radius:12px}#income .grid b{display:block;font-size:21px}#income .up{color:#126454;background:#edf6f0}#income .down{color:#974520;background:#fff3e9}#income details{border-top:1px solid #e0e9e4;margin-top:12px}#income summary{font-size:16px}#income .scroll{max-height:490px;isolation:isolate}#income th{background:#e8efec;position:sticky;top:0;z-index:1}#income th:first-child{z-index:2}#income .note{padding:13px 15px;border-left:3px solid #c19651;background:#fff8e9}#income small{display:block;margin:6px 0}#income a{color:#146052}#first{scroll-margin:16px}
 </style>
