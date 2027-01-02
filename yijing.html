@@ -69,7 +69,7 @@ nav{flex-wrap:wrap}#daily{margin:0 0 22px;scroll-margin:12px}#daily select{paddi
 <small id="dailyStatus" role="status"></small>
 <details><summary>查看事前规则与记录</summary>
 <p>2027 年 1 月 1 日为试卦。1 月 2 日起每天模拟投三枚硬币六次，自下而上记录。6、9 为动爻，图中以虚线标出。变卦阳爻多记涨，阴爻多记跌，各三爻时按变卦初爻，阳涨阴跌。</p>
-<p>同一交易日只保留首个事前判断，北京时间当日 9:15 前锁定。其他卦只研读。按沪深 300 收盘与前收比较，平盘单列，命中率只统计已核涨跌。首轮 100 个交易日。卦象与涨跌的对应是自定假设，未证实有预测力，不参与选股。</p>
+<p>同一交易日只保留首个事前判断，北京时间当日 9:15 前锁定。其他卦只研读。按沪深 300 收盘与前收比较，平盘单列，命中率只统计已核涨跌。首轮 100 个交易日，之后继续累计。卦象与涨跌的对应是自定假设，未证实有预测力，不参与选股。</p>
 <a href="./yijing-daily.json">每日原始记录</a>　<a href="https://github.com/yucier2006/STOCK/commits/main/yijing-daily.json">提交历史</a></details></section>
 <script>
 (()=>{
@@ -80,7 +80,7 @@ const days=data.casts.slice().reverse(),results=new Map(data.results.map(r=>[r.t
 const formal=days.filter(c=>c.kind==='forecast'),checked=formal.filter(c=>results.has(c.target));
 const sign=r=>r.close===r.prev?'平':r.close>r.prev?'涨':'跌';
 const flat=checked.filter(c=>sign(results.get(c.target))==='平').length,hits=checked.filter(c=>sign(results.get(c.target))===c.direction).length,n=checked.length-flat;
-root.querySelector('.score').textContent='已核 '+checked.length+' / 100　命中 '+hits+'　未中 '+(n-hits)+'　平盘 '+flat+'　待核 '+(formal.length-checked.length)+'　命中率 '+(n?(100*hits/n).toFixed(1)+'%':'—');
+root.querySelector('.score').textContent='已核 '+checked.length+' 个交易日　命中 '+hits+'　未中 '+(n-hits)+'　平盘 '+flat+'　待核 '+(formal.length-checked.length)+'　命中率 '+(n?(100*hits/n).toFixed(1)+'%':'—');
 sel.replaceChildren(...days.map((c,j)=>new Option(c.date+' · '+({demo:'试卦',study:'研读',forecast:'预测'}[c.kind]),j)));
 function draw(){
 const c=days[+sel.value],moves=[],fig=document.createElement('div');fig.className='cast';card.replaceChildren(fig);
