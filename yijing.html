@@ -4,50 +4,59 @@
 </style><nav><a href="./">← 沪深盘后观察</a><span><a href="#daily">每日一卦</a>　<a href="#income">第二期</a>　<a href="#first">第一期 · 天风姤 ↓</a></span></nav><style>
 #asked{margin:0 0 22px;border-top:4px solid #b2813c;scroll-margin:12px}
 #asked .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-#asked .side{background:#edf5ef;padding:16px;border-radius:12px}
-#asked .side:first-child{background:#faf1de}
-#asked .side span{display:block;font-size:21px;font-weight:650;margin:6px 0}
-#asked .side small{display:block}#asked .row{flex-wrap:wrap}
-#asked .tai{display:grid;grid-template-columns:68px 1fr;gap:18px;align-items:center;margin:15px 0}
-#asked .tai div:first-child{height:66px;background:repeating-linear-gradient(to bottom,#184d46 0 7px,transparent 7px 11px);position:relative}
-#asked .tai div:first-child:after{content:'';position:absolute;left:42%;width:16%;height:33px;background:white}
-#asked a{font-size:14px}#asked output{display:block;font-weight:600}#asked p{margin:6px 0}
-@media(max-width:510px){#asked .pair{grid-template-columns:1fr}#asked .side{padding:12px}}
-</style>
-<section id="asked">
-<div class="row"><h2>主动问卦 · 首个交易日</h2><a href="#daily">查看每日一卦 ↓</a></div>
-<small>2027 年 1 月 4 日　/　沪深 300（000300）</small>
-<div class="tai"><div role="img" aria-label="地天泰，上坤下乾"></div><div><b>第十一卦　地天泰 · 无动爻</b><br>「小往大来，吉亨。」<br><small>自下而上　7 · 7 · 7 · 8 · 8 · 8</small></div></div>
-<p>主动提问后模拟投币。三阴三阳，按实验约定取初爻，初九为阳，记为看涨。</p>
-<div class="pair">
-<div class="side">主动问卦<span>地天泰 · 涨</span><small id="askState">事前已记录 · 待核</small></div>
-<div class="side">每日自动卦<span id="autoCast">等待独立起卦</span><small id="autoState">仅对照同一交易日的正式预测</small></div>
-</div>
-<output id="askResult" aria-live="polite">12 月 31 日前收 3,985.80 点 · 待核对 1 月 4 日收盘</output>
-<small id="askMessage"></small>
-<details><summary>起卦时间、核对方法和原始记录</summary>
-<p>多伦多 2027 年 1 月 1 日 18:54:25，北京 1 月 2 日 07:54:25。此次主动问卦与元旦试卦分别留档，不计入每日自动卦的 100 日成绩。</p>
-<p>以沪深 300 指数 1 月 4 日收盘对比 12 月 31 日收盘，高于为涨，低于为跌，平盘单列。两组分别核对；自动卦缺失时不补猜。一次对照无法验证预测能力。</p>
-<a href="./yijing-asked.json">主动问卦记录</a>　<a href="https://github.com/yucier2006/STOCK/commits/main/yijing-asked.json">提交历史</a>　<a href="https://cn.investing.com/indices/csi300-historical-data">指数历史行情</a>
-</details></section>
+#asked .pair div{background:#edf5ef;padding:15px;border-radius:12px}
+#asked .pair div:first-child{background:#faf1de}
+#asked .pair b{display:block;font-size:24px}#asked .row{flex-wrap:wrap}
+#asked .scroll{max-height:350px}#asked select{max-width:100%;font:inherit;color:inherit;padding:6px;background:white;border:1px solid #ccd8d4;border-radius:8px}
+#asked .slip{border-left:3px solid #be984e;padding:0 12px;margin:14px 0}#asked a{font-size:14px}#asked p{margin:6px 0}#asked .figure{display:inline-grid;width:54px;gap:3px;margin-right:14px;vertical-align:middle}#asked .figure span{height:5px;background:#17483e}#asked .figure .yin{background:linear-gradient(90deg,#17483e 42%,transparent 42% 58%,#17483e 58%)}
+</style><section id="asked">
+<div class="row"><h2>主动问卦与每日自动卦</h2><a href="#daily">查看每日一卦 ↓</a></div>
+<small>沪深 300 · 同一交易日的收盘方向对照</small>
+<div id="duel" aria-live="polite">正在读取两组记录…</div>
+<details><summary>哪些日期计入命中率？</summary>
+<p>每个交易日只取每组北京时间 9:15 前锁定的首次有效判断，比较沪深 300 收盘与前收。双方都有记录且已核实涨跌才计分。平盘、缺组、重复、迟到和其他标的均不计入。自动组的完整百日成绩另列在下方。</p>
+<p>主动问卦由人提出问题，电脑模拟投币。若提问时已看到自动卦，两组可能相互影响。命中率只描述已有记录，不能证明预测能力。</p>
+<a href="./yijing-asked.json">主动记录</a>　<a href="./yijing-daily.json">自动记录</a>　<a href="https://github.com/yucier2006/STOCK/commits/main/yijing-asked.json">主动组提交历史</a></details></section>
 <script>
 (()=>{
-const el=id=>document.getElementById(id),day='2027-01-04';
-const read=async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error();return r.json()};
-Promise.allSettled([read('./yijing-asked.json'),read('./yijing-daily.json')]).then(([a,b])=>{
-const auto=b.value?.casts?.find(c=>c.target===day&&c.kind==='forecast');
-if(auto){el('autoCast').textContent=auto.base+' · '+auto.direction;el('autoState').textContent='事前已记录 · 待核'}
-if(!b.value)el('autoCast').textContent='自动记录暂未读到';
-if(!a.value){el('askMessage').textContent='主动记录暂未读到，请刷新。';return}
-const r=a.value.results.find(x=>x.target===day);
-if(!r)return;
-const z=b.value?.results?.find(x=>x.target===day);
-if(r.prev!==3985.8||!Number.isFinite(r.close)||r.close<=0||(z&&(z.prev!==r.prev||z.close!==r.close))){el('askMessage').textContent='行情有差异，待复核。';return}
-const dir=r.close===r.prev?'平':r.close>r.prev?'涨':'跌',judge=d=>dir==='平'?'平盘 · 不计分':d===dir?'命中':'未中';
-el('askResult').textContent='沪深 300　'+r.prev.toFixed(2)+' → '+r.close.toFixed(2)+' 点　'+dir+' '+Math.abs((r.close/r.prev-1)*100).toFixed(2)+'%';
-el('askState').textContent=judge('涨');
-if(auto)el('autoState').textContent=judge(auto.direction);else if(b.value)el('autoCast').textContent='无事前预测';
-})
+const compare=(a,b)=>{
+const first=(list,kind)=>{const m=new Map();for(const x of list)if(x.kind===kind&&x.target&&['涨','跌'].includes(x.direction)&&x.eligible!==false&&!m.has(x.target)&&(kind!=='requested'||Date.parse(x.time)<Date.parse(x.target+'T09:15:00+08:00')))m.set(x.target,x);return m};
+const A=first(a.casts,'requested'),B=first(b.casts,'forecast');
+let n=0,h=0,k=0,both=0,flat=0,missing=0,pending=0,conflict=0;
+const rows=a.casts.map((x,i)=>{
+let d=x.target,y=B.get(d),valid=A.get(d)===x,r=a.results.find(w=>w.target===d),s=b.results.find(w=>w.target===d);
+if(!valid)return {x,i,status:'仅存档',detail:'不纳入同日对照'};
+let z=r||s;
+if(!z){pending++;return {x,i,y,status:'待核',detail:x.reference?'前收 '+x.reference.toFixed(2)+' 点':'等待收盘核验'}}
+if(!Number.isFinite(z.close)||!Number.isFinite(z.prev)||z.close<=0||z.prev<=0||(x.reference!=null&&x.reference!==z.prev)||(r&&s&&(r.prev!==s.prev||r.close!==s.close))){conflict++;return {x,i,y,status:'待复核',detail:'行情不一致，暂停计分'}}
+const dir=z.close===z.prev?'平':z.close>z.prev?'涨':'跌',u=x.direction===dir,v=y?.direction===dir;
+let status;
+if(!y){missing++;status='缺自动卦'}else if(dir==='平'){flat++;status='平盘'}else{n++;h+=+u;k+=+v;both+=+(u&&v);status=u?v?'均命中':'主动命中':v?'自动命中':'均未中'}
+return {x,i,y,status,dir,detail:z.prev.toFixed(2)+' → '+z.close.toFixed(2)+' 点 · '+dir+' '+Math.abs(100*(z.close/z.prev-1)).toFixed(2)+'%'}
+}).reverse();
+return {rows,n,h,k,both,flat,missing,pending,conflict}
+};
+const root=document.getElementById('duel'),read=async p=>{const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw Error();return r.json()};
+Promise.all(['./yijing-asked.json','./yijing-daily.json'].map(read)).then(([a,b])=>{
+const {rows,n,h,k,both,flat,missing,pending,conflict}=compare(a,b);
+const add=(p,t,v='',c='')=>{let el=document.createElement(t);el.textContent=v;el.className=c;p.append(el);return el};
+root.replaceChildren();const pair=add(root,'div','','pair');
+for(const [label,hits] of [['主动问卦',h],['每日自动卦',k]]){const box=add(pair,'div',label);add(box,'b',n?(100*hits/n).toFixed(1)+'%':'—');add(box,'small',hits+' / '+n+' 次命中')}
+add(root,'p',n?'同日有效 '+n+' 次 · 仅主动命中 '+(h-both)+' · 仅自动命中 '+(k-both)+' · 均命中 '+both+' · 均未中 '+(n-h-k+both):'暂无已核对的同日涨跌，暂不排名。');
+add(root,'small','待核 '+pending+'　平盘 '+flat+'　缺自动卦 '+missing+'　待复核 '+conflict);
+const div=add(root,'div','','slip'),sel=add(div,'select');sel.setAttribute('aria-label','选择主动问卦记录');
+rows.forEach(({x,i},j)=>sel.add(new Option((x.target||x.date)+' · 第 '+(i+1)+' 次 · '+x.base,j)));
+const card=add(div,'div');
+function draw(){const item=rows[+sel.value];if(!item)return;const {x,y,dir,status,detail}=item;card.replaceChildren();
+const line=add(card,'p'),fig=add(line,'span','','figure');for(const z of x.lines.slice().reverse())add(fig,'span','',z%2?'':'yin');
+add(line,'b',x.base+(x.changed&&x.changed!==x.base?' → '+x.changed:' · 无动爻'));
+add(card,'p',x.question||'沪深 300 收盘方向');add(card,'small','自下而上 '+x.lines.join(' · ')+' ｜ '+x.time);
+const show=t=>t?t.base+' · '+(t.direction||'研读')+(dir&&dir!=='平'?(dir===t.direction?'（命中）':'（未中）'):''):'等待独立记录';
+add(card,'p','主动问卦　'+show(x));if(status!=='仅存档')add(card,'p','每日自动卦　'+(status==='缺自动卦'?'缺事前记录':show(y)));add(card,'strong',detail+' · '+status);if(x.note)add(card,'p',x.note)}
+sel.onchange=draw;sel.value='0';draw();
+const table=add(add(root,'div','','scroll'),'table'),header=add(table,'tr');for(const title of ['交易日','主动','自动','实际','对照'])add(header,'th',title);
+for(const {x,y,status,dir} of rows){const tr=add(table,'tr');for(const t of [x.target||x.date,x.direction,y?.direction,dir,status])add(tr,'td',t||'—')}
+}).catch(()=>{root.textContent='暂时无法读取完整记录，请刷新后再试。'})
 })();
 </script><style>
 nav{flex-wrap:wrap}#daily{margin:0 0 22px;scroll-margin:12px}#daily select{padding:7px;border:1px solid #ccd8d4;background:white;border-radius:9px;font:inherit;color:inherit;max-width:100%}#daily .row{flex-wrap:wrap}#daily h2{margin:0}#daily .cast{margin:16px 0;border-radius:14px;background:#123f39;color:#fff8eb;padding:20px;display:flex;justify-content:space-evenly;align-items:center;text-align:center}#daily .cast b{display:block;background:#f2d599;width:76px;height:7px;margin:7px auto}#daily .cast b.yin{background:linear-gradient(90deg,#f2d599 43%,transparent 43% 57%,#f2d599 57%)}#daily .cast b.move{outline:1px dashed #fff;outline-offset:2px}#daily .cast small{color:#dedfcd}#daily .verdict{padding:10px 14px;background:#f5f1df;border-radius:9px;margin-top:12px}#daily .score{font-weight:600;margin:13px 0}#daily summary{padding:7px 0}#daily .cast div{min-width:80px}
